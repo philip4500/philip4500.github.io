@@ -4,16 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The drawing tool – Philip Tängerstad</title>
-<meta name="description" content="One STEP file in. A dimensioned A3 drawing and a waterjet cutting file out.">
+<meta name="description" content="Turns a STEP file into a dimensioned A3 drawing and a cutting file for the waterjet.">
 <link rel="canonical" href="https://philip4500.github.io/en/ritningsverktyg/">
 <link rel="alternate" hreflang="sv" href="https://philip4500.github.io/ritningsverktyg/"><link rel="alternate" hreflang="en" href="https://philip4500.github.io/en/ritningsverktyg/"><link rel="alternate" hreflang="x-default" href="https://philip4500.github.io/ritningsverktyg/">
-<meta property="og:title" content="The drawing tool – Philip Tängerstad"><meta property="og:description" content="One STEP file in. A dimensioned A3 drawing and a waterjet cutting file out."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/en/ritningsverktyg/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og-en.png">
+<meta property="og:title" content="The drawing tool – Philip Tängerstad"><meta property="og:description" content="Turns a STEP file into a dimensioned A3 drawing and a cutting file for the waterjet."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/en/ritningsverktyg/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og-en.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/style.css?v=6">
-<script type="module" src="../../assets/js/unfold.js?v=6"></script>
-<noscript><style>.tunnel,.demo .panel,.js,.air{display:none!important}.demo{grid-template-columns:1fr!important}.hero{min-height:0!important;grid-template-rows:auto!important}</style></noscript>
+<link rel="stylesheet" href="../../assets/style.css?v=8">
+
 <script data-goatcounter="https://tangerstad-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="">
@@ -27,14 +26,16 @@
 <a class="lang" href="../../ritningsverktyg/" hreflang="sv" lang="sv" aria-label="Svensk version">SV</a>
 </nav></header>
 <main id="main">
-<article class="case"><header class="wrap"><h1>The drawing tool</h1><p class="big">One STEP file in. A dimensioned A3 drawing and a waterjet cutting file out.</p><dl class="facts"><div><dt>My role</dt><dd>Requirements, drawing rules, testing</dd></div><div><dt>Code</dt><dd>Python, written with Claude Code</dd></div><div><dt>Used for</dt><dd>Sheet-metal parts in Formula Student</dd></div><div><dt>Period</dt><dd>November 2026 – present</dd></div></dl></header>
-<section class="wrap full"><figure class="paper"><a href="../../assets/img/ritning-2000.webp"><img src="../../assets/img/ritning-1000.webp" srcset="../../assets/img/ritning-1000.webp 1000w, ../../assets/img/ritning-2000.webp 2000w" sizes="(min-width:1100px) 1080px, 100vw" width="2000" height="1414" alt="A3 drawing of a sheet-metal bracket with three views, dimensions, holes, bend radius and a filled-in title block" fetchpriority="high"></a><figcaption>Straight from the tool. Views, dimensions, scale and title block are filled in automatically. Select the drawing to view it full size.</figcaption></figure></section>
-<section class="wrap demo" data-unfold>
-<div class="dtext"><h2>Bent part, flat cutting file</h2>
+<article class="case"><header class="wrap"><h1>The drawing tool</h1><p class="big">Turns a STEP file into a dimensioned A3 drawing and a cutting file for the waterjet.</p><dl class="facts"><div><dt>My role</dt><dd>Requirements, drawing rules, testing</dd></div><div><dt>Code</dt><dd>Python, written with Claude Code</dd></div><div><dt>Used for</dt><dd>Sheet-metal parts in Formula Student</dd></div><div><dt>Period</dt><dd>November 2026 – present</dd></div></dl></header>
+<section class="wrap full"><figure class="paper"><a href="../../assets/img/ritning-2000.webp"><img src="../../assets/img/ritning-1000.webp" srcset="../../assets/img/ritning-1000.webp 1000w, ../../assets/img/ritning-2000.webp 2000w" sizes="(min-width:1100px) 1080px, 100vw" width="2000" height="1414" alt="A3 drawing of a sheet-metal bracket with three views, dimensions, holes, bend radius and a filled-in title block" fetchpriority="high"></a><figcaption>Straight from the tool. Views, dimensions, scale and title block are filled in automatically. The outer contour is not dimensioned; it comes from the DXF file. Select the drawing to view it full size.</figcaption></figure></section>
+<section class="wrap split wideimg"><div class="text"><h2>Bent part, flat cutting file</h2>
 <p>A waterjet cuts flat sheet, so a bent part has to be unfolded first. The tool walks along the sheet face by face and works out how much material each bend uses.</p>
-<p>For this bracket: 70 + 5.71 + 45 = 120.71 mm, where 5.71 mm is the developed length of the bend.</p></div>
-<div class="panel"><canvas role="img" aria-label="Sheet-metal bracket unfolding"></canvas>
-<label class="sl"><span>Bend angle <output>90°</output></span><input type="range" min="0" max="90" step="1" value="90"></label></div></section>
+<p>For this bracket: 70 + 5.71 + 45 = 120.71 mm.</p></div>
+<figure class="paper"><svg class="flat" viewBox="-14 -12 150 92" role="img" aria-label="Flat outline, 120.71 × 60 mm">
+<rect class="z" x="70" y="0" width="5.71" height="60"/>
+<path d="M8 0H112.71A8 8 0 0 1 120.71 8V52A8 8 0 0 1 112.71 60H8A8 8 0 0 1 0 52V8A8 8 0 0 1 8 0Z"/><circle cx="15" cy="15" r="2.65"/><circle cx="15" cy="45" r="2.65"/><circle cx="45" cy="30" r="8"/>
+<g class="d"><path d="M0 63V72M120.71 63V72M0 70H120.71M123.7 0H132M123.7 60H132M130 0V60"/></g>
+<text x="60" y="78">120.71</text><text x="72.9" y="-3">bend 5.71</text><text transform="translate(135.5 30) rotate(-90)">60</text></svg><figcaption>The outline in the cutting file, drawn from the DXF. Dimensions and bend zone are added here.</figcaption></figure></section>
 <section class="wrap text"><h2>How I know the numbers are right</h2>
 <p>The unfolded length and width were compared with Creo on three parts from last year’s car. The difference was 0.001 mm at most.</p>
 <p>This shows that the tool calculates like Creo, not that the bent part comes out exactly right. That also depends on the material and the bending tools.</p></section>
@@ -45,18 +46,18 @@
 </section>
 <section class="wrap text"><h2>The rules</h2>
 <ul>
-<li>Corners outside the bends with a radius below 0.2 mm stop the part until someone has corrected the model.</li>
+<li>Corners outside the bends with a radius below 0.2 mm stop the part until someone has corrected the model. The limit is the workshop’s guideline.</li>
 <li>If a part has a thickness the team never uses, it is flagged, along with the parts it fits into.</li>
 <li>Left and right parts are compared so that they have the same thickness.</li>
 <li>“Checked by” is always left empty. Whoever checks the drawing signs it.</li>
 </ul>
 <h2>How it was built</h2>
-<p>I decided what the tool should do, set the rules and reviewed the results against real parts. The rules are based on the team’s own drawings of 41 parts from last year’s car. The code was written with Claude Code.</p>
+<p>I decided what the tool should do, set the rules and reviewed the results against real parts. The rules are based on the team’s own drawings of 41 parts from last year’s car.</p>
 <p>Teammates can use it without installing anything: upload a STEP file to GitHub and download the drawings as a zip file.</p>
 <p class="note">The bracket on this page is a made-up demo part that was run through the tool. The contact details in the title block and a heading line on the stopped drawing have been removed.</p></section></article><nav class="next wrap" aria-label="Next project"><a href="../rc-flygplan/"><span>Next project</span><b>Two RC aircraft</b></a></nav>
 </main>
 <footer class="foot" id="kontakt">
-<div class="wrap"><div class="hello"><div>
+<div class="wrap">
 <h2>Get in touch</h2>
 <p>Email is the quickest way to reach me. I am happy to tell you more about the projects.</p>
 <ul class="ways">
@@ -64,7 +65,7 @@
 <li><a class="btn" href="tel:+46732684198">+46 73 268 41 98</a></li>
 <li><a class="btn" href="https://www.linkedin.com/in/philip-t%C3%A4ngerstad/">LinkedIn</a></li>
 <li><a class="btn" href="https://github.com/philip4500">GitHub</a></li>
-</ul></div><img src="../../assets/img/philip.webp" width="468" height="468" loading="lazy" alt="Portrait of Philip"></div>
+</ul>
 <p class="fine">This site was built with help from Claude Code. Anonymous visitor statistics, no cookies.</p>
 </div></footer>
 </body></html>

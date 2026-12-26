@@ -1,0 +1,6 @@
+@page{size:297mm 210mm;margin:0}
+:root{--bg:#fff;--bg2:#f2f2f6;--ink:#1a1b22;--ink2:#4c4e59;--line:#1a1b2220;--tint:#2233c4;color-scheme:light;font-size:11.5pt}
+.sheet{width:297mm;height:210mm;padding:15mm;display:grid;grid-template-columns:82mm 1fr;gap:12mm;align-items:center;break-after:page;overflow:hidden}.sheet:last-of-type{break-after:auto}
+.sheet h1{font-size:25pt}.sheet h2{font-size:22pt}.sheet .who{gap:4mm;margin-bottom:5mm}.sheet .who img{width:21mm}
+.sub{font-weight:600;font-size:13pt;line-height:1.3;margin:2.5mm 0 4mm}.tx p:not(.sub){margin-bottom:3mm;line-height:1.42}.tx .ft{margin-top:5mm;font-weight:600;font-size:10pt}.tx .ct{margin-top:6mm}
+.art img{width:100%}.art .anno img,.four img{border-radius:3mm}.four{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.four img{height:64mm;object-fit:cover}

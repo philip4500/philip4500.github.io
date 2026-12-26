@@ -11,9 +11,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=6">
-<script type="module" src="../assets/js/beam.js?v=6"></script>
-<noscript><style>.tunnel,.demo .panel,.js,.air{display:none!important}.demo{grid-template-columns:1fr!important}.hero{min-height:0!important;grid-template-rows:auto!important}</style></noscript>
+<link rel="stylesheet" href="../assets/style.css?v=8">
+
 <script data-goatcounter="https://tangerstad-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="">
@@ -28,35 +27,20 @@
 </nav></header>
 <main id="main">
 <article class="case"><header class="wrap"><h1>LiU Formula Student</h1><p class="big">Vingarna ska ge marktryck utan att böjas för mycket. Jag leder gruppen som konstruerar det som bär upp dem.</p><dl class="facts"><div><dt>Roll</dt><dd>Aerodynamics Mechanical Design Lead</dd></div><div><dt>Min grupp</dt><dd>5 ingenjörsstudenter</dd></div><div><dt>Period</dt><dd>September 2025 – nu</dd></div><div><dt>Verktyg</dt><dd>PTC Creo, FEM</dd></div></dl></header>
+<section class="wrap text"><h2>Kravet vi konstruerar mot</h2>
+<p>Regel T 8.3.1 säger att varje aerodynamisk del ska klara 200 N på en yta av minst 225 cm² och får böjas ner högst 10 mm. Därför måste styvheten i infästningen kontrolleras, inte bara hållfastheten.</p></section>
 <section class="wrap text"><h2>Mitt ansvar</h2>
 <p>Formula Student är en tävling där studentteam konstruerar, bygger och kör en egen racerbil. Jag började i aeroteamet i september 2025 och leder sedan september 2026 den mekaniska konstruktionen: allt som bär upp vingarna och fäster dem i bilen.</p>
 <ul>
 <li>Konstruerar lätta strukturer och infästningar i kolfiber och aluminium i PTC Creo.</li>
 <li>Ansvarar för att delarna dimensioneras med FEM mot regelbokens krav på nedböjning och att modellerna kontrolleras med materialprovning.</li>
 </ul></section>
-<section class="wrap demo" data-beam>
-<div class="dtext"><h2>Kravet: 200 N, högst 10 mm</h2>
-<p>Regel T 8.3.1 säger att varje aerodynamisk del ska klara 200 N på en yta av minst 225 cm² och får böjas ner högst 10 mm.<span class='js'> Prova själv på en enkel platta mellan två fästen.</span></p>
-<p>Med 400 mm mellan fästena klarar 3 mm aluminium inte kravet, men 3,5 mm gör det. Vid 3,5 mm klarar även kolfiberplattan i exemplet kravet. Den böjs mer än aluminiumplattan men väger 43 % mindre.</p></div>
-<div class="panel">
-<svg viewBox="0 0 720 172" role="img" aria-label="Plattan böjs av lasten mellan två stöd">
-<g class="sup"><path data-svg="a" d="M0 1l-12 22h24z"/><path data-svg="b" d="M0 1l-12 22h24z"/></g>
-<g class="limit"><path data-svg="limit" d=""/><text data-svg="lab">10 mm</text></g>
-<polygon data-svg="beam" class="bm" points=""/>
-<g data-svg="load" class="ld"><path data-svg="stem" d=""/><path data-svg="head" class="hd" d=""/><text x="340" y="34" text-anchor="middle">200 N</text></g>
-</svg>
-<fieldset class="seg three"><legend class="vh">Material</legend><label><input type="radio" name="mat" value="al" checked><span>Aluminium</span></label><label><input type="radio" name="mat" value="st"><span>Stål</span></label><label><input type="radio" name="mat" value="cf"><span>Kolfiber</span></label></fieldset>
-<label class="sl"><span>Avstånd mellan fästen <b data-out="span"></b></span><input type="range" name="span" min="200" max="600" step="10" value="400"></label>
-<label class="sl"><span>Tjocklek <b data-out="t"></b></span><input type="range" name="t" min="1" max="8" step="0.5" value="3"></label>
-<dl class="res"><div><dt>Nedböjning</dt><dd data-out="d"></dd></div><div><dt>Vikt</dt><dd data-out="m"></dd></div><div><dt>Regelkrav</dt><dd class="verdict" data-out="verdict" data-ok="Klarar" data-fail="Klarar inte"></dd></div></dl><p class="vh" role="status"></p>
-<p class="fine">Förenklat räkneexempel med balkteori: fritt upplagd platta, 150 mm bred, last på de mittersta 150 mm. E-modul 70, 210 och 50 GPa (antaget kvasiisotropt laminat). Bara nedböjningen kontrolleras, inte hållfastheten. Inte teamets data.</p>
-</div></section>
 <section class="wrap text"><h2>Ritning och skärfil ur samma CAD‑fil</h2>
-<p>Varje plåtdetalj behöver en ritning och en skärfil. Därför tog jag fram ett <a href="../ritningsverktyg/">verktyg som gör båda</a> direkt från CAD‑filen och stoppar detaljer som bryter mot ritningsreglerna.</p>
+<p>Varje plåtdetalj behöver en ritning och en skärfil. Därför tog jag fram ett <a href="../ritningsverktyg/">verktyg som gör båda</a> och stoppar detaljer som bryter mot ritningsreglerna.</p>
 <p class="note">Teamets CAD och resultat visas inte här, eftersom bilen fortfarande är under utveckling.</p></section></article><nav class="next wrap" aria-label="Nästa projekt"><a href="../ritningsverktyg/"><span>Nästa projekt</span><b>Ritningsverktyget</b></a></nav>
 </main>
 <footer class="foot" id="kontakt">
-<div class="wrap"><div class="hello"><div>
+<div class="wrap">
 <h2>Hör av dig</h2>
 <p>Snabbast når du mig på mejl. Jag berättar gärna mer om projekten.</p>
 <ul class="ways">
@@ -64,7 +48,7 @@
 <li><a class="btn" href="tel:+46732684198">073-268 41 98</a></li>
 <li><a class="btn" href="https://www.linkedin.com/in/philip-t%C3%A4ngerstad/">LinkedIn</a></li>
 <li><a class="btn" href="https://github.com/philip4500">GitHub</a></li>
-</ul></div><img src="../assets/img/philip.webp" width="468" height="468" loading="lazy" alt="Porträtt av Philip"></div>
+</ul>
 <p class="fine">Sajten är byggd med hjälp av Claude Code. Anonym besöksstatistik utan kakor.</p>
 </div></footer>
 </body></html>

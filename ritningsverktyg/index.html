@@ -4,16 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ritningsverktyget – Philip Tängerstad</title>
-<meta name="description" content="En STEP‑fil in. En måttsatt A3-ritning och en skärfil till vattenskäraren ut.">
+<meta name="description" content="Gör en måttsatt A3-ritning och en skärfil till vattenskäraren av en STEP‑fil.">
 <link rel="canonical" href="https://philip4500.github.io/ritningsverktyg/">
 <link rel="alternate" hreflang="sv" href="https://philip4500.github.io/ritningsverktyg/"><link rel="alternate" hreflang="en" href="https://philip4500.github.io/en/ritningsverktyg/"><link rel="alternate" hreflang="x-default" href="https://philip4500.github.io/ritningsverktyg/">
-<meta property="og:title" content="Ritningsverktyget – Philip Tängerstad"><meta property="og:description" content="En STEP‑fil in. En måttsatt A3-ritning och en skärfil till vattenskäraren ut."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/ritningsverktyg/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og.png">
+<meta property="og:title" content="Ritningsverktyget – Philip Tängerstad"><meta property="og:description" content="Gör en måttsatt A3-ritning och en skärfil till vattenskäraren av en STEP‑fil."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/ritningsverktyg/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=6">
-<script type="module" src="../assets/js/unfold.js?v=6"></script>
-<noscript><style>.tunnel,.demo .panel,.js,.air{display:none!important}.demo{grid-template-columns:1fr!important}.hero{min-height:0!important;grid-template-rows:auto!important}</style></noscript>
+<link rel="stylesheet" href="../assets/style.css?v=8">
+
 <script data-goatcounter="https://tangerstad-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="">
@@ -27,14 +26,16 @@
 <a class="lang" href="../en/ritningsverktyg/" hreflang="en" lang="en" aria-label="English version">EN</a>
 </nav></header>
 <main id="main">
-<article class="case"><header class="wrap"><h1>Ritningsverktyget</h1><p class="big">En STEP‑fil in. En måttsatt A3-ritning och en skärfil till vattenskäraren ut.</p><dl class="facts"><div><dt>Min roll</dt><dd>Krav, ritningsregler, test</dd></div><div><dt>Kod</dt><dd>Python, skriven med Claude Code</dd></div><div><dt>Används till</dt><dd>Plåtdetaljer i Formula Student</dd></div><div><dt>Period</dt><dd>November 2026 – nu</dd></div></dl></header>
-<section class="wrap full"><figure class="paper"><a href="../assets/img/ritning-2000.webp"><img src="../assets/img/ritning-1000.webp" srcset="../assets/img/ritning-1000.webp 1000w, ../assets/img/ritning-2000.webp 2000w" sizes="(min-width:1100px) 1080px, 100vw" width="2000" height="1414" alt="A3-ritning av ett plåtfäste med tre vyer, mått, hål, bockradie och ifyllt ritningshuvud" fetchpriority="high"></a><figcaption>Direkt ur verktyget. Vyer, mått, skala och ritningshuvud fylls i automatiskt. Öppna ritningen för att se den i full storlek.</figcaption></figure></section>
-<section class="wrap demo" data-unfold>
-<div class="dtext"><h2>Bockad detalj, platt skärfil</h2>
+<article class="case"><header class="wrap"><h1>Ritningsverktyget</h1><p class="big">Gör en måttsatt A3-ritning och en skärfil till vattenskäraren av en STEP‑fil.</p><dl class="facts"><div><dt>Min roll</dt><dd>Krav, ritningsregler, test</dd></div><div><dt>Kod</dt><dd>Python, skriven med Claude Code</dd></div><div><dt>Används till</dt><dd>Plåtdetaljer i Formula Student</dd></div><div><dt>Period</dt><dd>November 2026 – nu</dd></div></dl></header>
+<section class="wrap full"><figure class="paper"><a href="../assets/img/ritning-2000.webp"><img src="../assets/img/ritning-1000.webp" srcset="../assets/img/ritning-1000.webp 1000w, ../assets/img/ritning-2000.webp 2000w" sizes="(min-width:1100px) 1080px, 100vw" width="2000" height="1414" alt="A3-ritning av ett plåtfäste med tre vyer, mått, hål, bockradie och ifyllt ritningshuvud" fetchpriority="high"></a><figcaption>Direkt ur verktyget. Vyer, mått, skala och ritningshuvud fylls i automatiskt. Ytterkonturen måttsätts inte, den tas från DXF-filen. Öppna ritningen för att se den i full storlek.</figcaption></figure></section>
+<section class="wrap split wideimg"><div class="text"><h2>Bockad detalj, platt skärfil</h2>
 <p>Vattenskäraren skär plan plåt, så en bockad detalj måste vecklas ut först. Verktyget följer plåten yta för yta och räknar ut hur mycket material varje bock tar.</p>
-<p>För det här fästet: 70 + 5,71 + 45 = 120,71 mm, där 5,71 mm är bockens utvecklade längd.</p></div>
-<div class="panel"><canvas role="img" aria-label="Plåtfäste som vecklas ut"></canvas>
-<label class="sl"><span>Bockningsvinkel <output>90°</output></span><input type="range" min="0" max="90" step="1" value="90"></label></div></section>
+<p>För det här fästet: 70 + 5,71 + 45 = 120,71 mm.</p></div>
+<figure class="paper"><svg class="flat" viewBox="-14 -12 150 92" role="img" aria-label="Platt kontur, 120,71 × 60 mm">
+<rect class="z" x="70" y="0" width="5.71" height="60"/>
+<path d="M8 0H112.71A8 8 0 0 1 120.71 8V52A8 8 0 0 1 112.71 60H8A8 8 0 0 1 0 52V8A8 8 0 0 1 8 0Z"/><circle cx="15" cy="15" r="2.65"/><circle cx="15" cy="45" r="2.65"/><circle cx="45" cy="30" r="8"/>
+<g class="d"><path d="M0 63V72M120.71 63V72M0 70H120.71M123.7 0H132M123.7 60H132M130 0V60"/></g>
+<text x="60" y="78">120,71</text><text x="72.9" y="-3">bock 5,71</text><text transform="translate(135.5 30) rotate(-90)">60</text></svg><figcaption>Konturen i skärfilen, ritad från DXF-filen. Mått och bockzon är tillagda här.</figcaption></figure></section>
 <section class="wrap text"><h2>Hur jag vet att det räknar rätt</h2>
 <p>Utfälld längd och bredd är jämförda med Creo på tre detaljer från förra årets bil. Skillnaden var högst 0,001 mm.</p>
 <p>Det visar att verktyget räknar som Creo, inte att den bockade detaljen blir exakt rätt. Det beror också på materialet och bockverktyget.</p></section>
@@ -45,18 +46,18 @@
 </section>
 <section class="wrap text"><h2>Reglerna</h2>
 <ul>
-<li>Hörn utanför bockarna med mindre radie än 0,2 mm stoppar detaljen, tills någon har rättat modellen.</li>
+<li>Hörn utanför bockarna med mindre radie än 0,2 mm stoppar detaljen, tills någon har rättat modellen. Gränsen är verkstadens riktlinje.</li>
 <li>Om en detalj har en tjocklek som teamet aldrig använder flaggas den, och även detaljerna den sitter ihop med.</li>
 <li>Höger- och vänsterdetaljer jämförs så att de är lika tjocka.</li>
 <li>”Checked by” lämnas alltid tomt. Den som granskar ritningen skriver under själv.</li>
 </ul>
 <h2>Så är verktyget byggt</h2>
-<p>Jag bestämde vad verktyget ska göra, satte reglerna och granskade resultaten mot riktiga detaljer. Reglerna bygger på teamets egna ritningar av 41 detaljer från förra årets bil. Koden är skriven med Claude Code.</p>
+<p>Jag bestämde vad verktyget ska göra, satte reglerna och granskade resultaten mot riktiga detaljer. Reglerna bygger på teamets egna ritningar av 41 detaljer från förra årets bil.</p>
 <p>Teamet kan använda det utan att installera något: ladda upp en STEP‑fil på GitHub och hämta ritningarna som en zip-fil.</p>
 <p class="note">Fästet på den här sidan är en påhittad demodetalj som har körts genom verktyget. Kontaktuppgifterna i ritningshuvudet och en rubrikrad på den stoppade ritningen är borttagna.</p></section></article><nav class="next wrap" aria-label="Nästa projekt"><a href="../rc-flygplan/"><span>Nästa projekt</span><b>Två RC-flygplan</b></a></nav>
 </main>
 <footer class="foot" id="kontakt">
-<div class="wrap"><div class="hello"><div>
+<div class="wrap">
 <h2>Hör av dig</h2>
 <p>Snabbast når du mig på mejl. Jag berättar gärna mer om projekten.</p>
 <ul class="ways">
@@ -64,7 +65,7 @@
 <li><a class="btn" href="tel:+46732684198">073-268 41 98</a></li>
 <li><a class="btn" href="https://www.linkedin.com/in/philip-t%C3%A4ngerstad/">LinkedIn</a></li>
 <li><a class="btn" href="https://github.com/philip4500">GitHub</a></li>
-</ul></div><img src="../assets/img/philip.webp" width="468" height="468" loading="lazy" alt="Porträtt av Philip"></div>
+</ul>
 <p class="fine">Sajten är byggd med hjälp av Claude Code. Anonym besöksstatistik utan kakor.</p>
 </div></footer>
 </body></html>
