@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).parent
 SITE = "https://philip4500.github.io"
 MAIL, TEL = "philip.tangerstad@gmail.com", "+46732684198"
 LINKEDIN, GITHUB = "https://www.linkedin.com/in/philip-t%C3%A4ngerstad/", "https://github.com/philip4500"
-VER = "2"
+VER = "3"
 
 class Page:
     def __init__(s, lang, path): s.lang, s.path = lang, path
@@ -59,7 +59,7 @@ def shell(p, title, desc, body, scripts=(), og=None, cls=""):
 <link rel="icon" href="{p.up}assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{p.up}assets/style.css?v={VER}">
 {js}
-<noscript><style>.tunnel,.demo .panel{{display:none}}</style></noscript>
+<noscript><style>.tunnel,.demo .panel,.js,.air{{display:none!important}}.demo{{grid-template-columns:1fr!important}}.hero{{min-height:0!important;grid-template-rows:auto!important}}</style></noscript>
 <script data-goatcounter="https://tangerstad-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="{cls}">
@@ -114,16 +114,16 @@ def home(p):
 <canvas aria-hidden="true"></canvas>
 <div class="lead">
 <h1>Philip Tängerstad</h1>
-<p class="big">{t("Jag konstruerar mekanik som ska gå att tillverka: strukturen som bär vingarna på en racerbil, ritningar på ABB och flygplan jag 3D-printar själv.","I design mechanical parts that can actually be made: the structure that carries a race car’s wings, drawings at ABB, and aircraft I 3D-print myself.")}</p>
-<p>{t("Jag läser tredje året på civilingenjör i maskinteknik vid Linköpings universitet, med examen 2029. I LiU Formula Student leder jag den mekaniska konstruktionen av aeropaketet.","Third year of a five-year MSc in Mechanical Engineering at Linköping University, graduating in 2029. Mechanical design lead for the aerodynamics package at LiU Formula Student.")}</p>
+<p class="big">{t("Jag leder fem studenter som konstruerar det som bär vingarna på LiU:s formelbil. Sommaren 2026 tog jag fram CAD-modeller och tillverkningsritningar på ABB.","I lead five students designing the structure that carries the wings on LiU’s Formula Student car. In summer 2026 I made CAD models and manufacturing drawings at ABB.")}</p>
+<p>{t("Jag läser tredje året på civilingenjör i maskinteknik vid Linköpings universitet, med examen 2029. Hemma ritar och 3D-printar jag egna flygplan.","I am in the third year of a five-year MSc in Mechanical Engineering at Linköping University, graduating in 2029. At home I design and 3D-print my own aircraft.")}</p>
 <p class="acts"><a class="btn solid" href="#projekt">{t("Se projekten","See the projects")}</a><a class="btn" href="cv/">{t("Läs CV","Read CV")}</a></p>
 </div>
 <div class="air" aria-hidden="true"></div>
 <div class="tunnel" role="group" aria-label="{t("Interaktiv vingprofil","Interactive wing section")}">
-<fieldset class="seg"><legend class="vh">{t("Vinge på","Wing on")}</legend><label><input type="radio" name="mode" value="1" checked><span>{t("Flygplan","Aircraft")}</span></label><label><input type="radio" name="mode" value="-1"><span>{t("Racerbil","Race car")}</span></label></fieldset>
+<fieldset class="seg"><legend class="vh">{t("Vinge på","Wing on")}</legend><label><input type="radio" name="mode" value="-1" checked><span>{t("Racerbil","Race car")}</span></label><label><input type="radio" name="mode" value="1"><span>{t("Flygplan","Aircraft")}</span></label></fieldset>
 <button type="button" class="pause" data-pause="{t("Pausa luftflödet","Pause the airflow")}" data-play="{t("Starta luftflödet","Start the airflow")}" aria-label="{t("Pausa luftflödet","Pause the airflow")}"><i></i></button>
 <label class="ang"><span>{t("Anfallsvinkel","Angle of attack")} <b data-out="angle">6°</b></span><input type="range" min="0" max="12" step="1" value="6"></label>
-<p class="read"><span data-out="force" data-up="{t("Lyftkraft","Lift")}" data-down="{t("Marktryck","Downforce")}">{t("Lyftkraft","Lift")}</span> <b>C<sub>L</sub> <span data-out="cl">{t("1,39","1.39")}</span></b></p>
+<p class="read"><span data-out="force" data-up="{t("Lyftkraft","Lift")}" data-down="{t("Marktryck","Downforce")}">{t("Marktryck","Downforce")}</span> <b>C<sub>L</sub> <span data-out="cl">{t("1,39","1.39")}</span></b></p>
 <p class="fine">{t("Racerbilens vinge är samma profil, uppochner. Ideal strömning, utan friktion, överstegring och markeffekt.","The race car wing is the same airfoil, upside down. Ideal flow, without friction, stall or ground effect.")}</p>
 <p class="vh" role="status"></p>
 </div>
@@ -132,10 +132,8 @@ def home(p):
 <section class="wrap block" id="projekt">
 <h2>{t("Projekt","Projects")}</h2>
 <ul class="grid">
-{tile(p,"formula-student","w7",BEAM_ART,"LiU Formula Student",t("Jag leder fem studenter som konstruerar det som bär upp vingarna och fäster dem i bilen.","I lead five students designing what carries the wings and fixes them to the car."))}
-{tile(p,"ritningsverktyg","w5",img(p,"ritning-detalj",t("Ritning av ett plåtfäste där verktyget har ringat in ett skarpt hörn i rött","Drawing of a sheet-metal bracket where the tool has circled a sharp corner in red"),"(min-width:900px) 460px, 100vw"),t("Ritningsverktyget","The drawing tool"),t("CAD-fil in, ritning och skärfil ut. Jag satte reglerna och testade mot Creo, koden är skriven med Claude Code.","CAD file in, drawing and cutting file out. I set the rules and tested against Creo; the code was written with Claude Code."))}
-{tile(p,"rc-flygplan","w12",img(p,"sd1",t("Vitt och svart RC-flygplan ovanifrån med radiosändare bredvid","White and black RC aircraft from above next to its transmitter"),"(min-width:900px) 700px, 100vw",vt="sd1"),t("Två RC-flygplan","Two RC aircraft"),t("Det första kraschade strax efter start. Det andra byggdes på vad jag lärde mig: större vinge, mer traditionell flygkropp och förstärkning av kolfiber.","The first crashed just after take-off. The second was built on what I learned: a bigger wing, a more conventional fuselage and carbon-fibre reinforcement."))}
-{tile(p,"simracing-ratt","w12 flip",img(p,"ratt-fram",t("Svart egenbyggd simracingratt med färgade knappar","Black home-built sim racing wheel with coloured buttons"),"(min-width:900px) 560px, 100vw",vt="ratt"),t("Simracingratt","Sim racing wheel"),t("Från första skiss i Fusion till färdig ratt, med egen elektronik: 12 knappar, 2 potentiometrar och en Arduino.","From first sketch in Fusion to finished wheel, with its own electronics: 12 buttons, 2 potentiometers and an Arduino."))}
+{tile(p,"formula-student","w7",BEAM_ART,"LiU Formula Student",t("En aerodynamisk del får böjas högst 10 mm vid 200 N. Se vad min grupp ansvarar för och prova regeln på en egen platta.","An aerodynamic device may deflect no more than 10 mm under 200 N. See what my group is responsible for and try the rule on a plate of your own."))}
+{tile(p,"ritningsverktyg","w5",img(p,"ritning-detalj",t("Måttsatt ritning av ett plåtfäste, gjord av verktyget","Dimensioned drawing of a sheet-metal bracket, made by the tool"),"(min-width:900px) 460px, 100vw"),t("Ritningsverktyget","The drawing tool"),t("CAD-fil in, ritning och skärfil ut. Jag satte reglerna och testade mot Creo, koden är skriven med Claude Code.","CAD file in, drawing and cutting file out. I set the rules and tested against Creo; the code was written with Claude Code."))}
 </ul>
 </section>
 
@@ -153,10 +151,12 @@ def home(p):
 <section class="wrap block">
 <h2>{t("Fler projekt","More projects")}</h2>
 <ul class="grid">
+{tile(p,"rc-flygplan","w12",img(p,"sd1",t("Vitt och svart RC-flygplan ovanifrån med radiosändare bredvid","White and black RC aircraft from above next to its transmitter"),"(min-width:900px) 700px, 100vw",vt="sd1"),t("Två RC-flygplan","Two RC aircraft"),t("Det första kraschade strax efter start. Det andra byggdes på vad jag lärde mig: större vinge, mer traditionell flygkropp och förstärkning av kolfiber.","The first crashed just after take-off. The second was built on what I learned: a bigger wing, a more conventional fuselage and carbon-fibre reinforcement."))}
+{tile(p,"simracing-ratt","w12 flip",img(p,"ratt-fram",t("Svart egenbyggd simracingratt med färgade knappar","Black home-built sim racing wheel with coloured buttons"),"(min-width:900px) 560px, 100vw",vt="ratt"),t("Simracingratt","Sim racing wheel"),t("Från första skiss i Fusion till färdig ratt, med egen elektronik: 12 knappar, 2 potentiometrar och en Arduino.","From first sketch in Fusion to finished wheel, with its own electronics: 12 buttons, 2 potentiometers and an Arduino."))}
 {tile(p,"mug-stacker","w3",img(p,"mugg",t("3D-modell av ett runt mellanlägg med hjärtformad utskärning","3D model of a round spacer with a heart-shaped cut-out"),"(min-width:900px) 560px, 100vw",vt="mugg"),"Mug Stacker",t("Ett webbverktyg som ritar ett 3D-printbart mellanlägg så att muggar går att stapla.","A web tool that designs a 3D-printable spacer so that mugs can be stacked."))}
 {tile(p,"robotben","w3",img(p,"robotben-poster",t("Robotben med tre axlar, servomotorer och länkarmar","Robot leg with three axes, servos and linkages"),"(min-width:1100px) 270px, 50vw"),t("Robotben","Robot leg"),t("Prototyp med tre axlar och en arbetsvolym på cirka 200 × 130 × 60 mm.","Three-axis prototype with a working volume of about 200 × 130 × 60 mm."))}
 {tile(p,"radiostyrd-bil","w3",img(p,"bil-fram",t("Röd målad radiostyrd bil med blixtar på sidan","Red painted radio-controlled car with lightning bolts on the side"),"(min-width:900px) 360px, 100vw",vt="bil"),t("Radiostyrd bil","Radio-controlled car"),t("Gymnasiearbete med stomme av Lego och 3D-printad växellåda och kaross.","Upper-secondary school project with a Lego frame and a 3D-printed gearbox and body."))}
-{tile(p,"salar","w3",img(p,"salar",t("Mobilvy som visar vilka datorsalar som är bokade","Phone view showing which computer rooms are booked"),"(min-width:900px) 300px, 60vw"),t("Lediga datorsalar","Free computer rooms"),t("Visar när nio datorsalar på LiU är bokade, direkt ur TimeEdit.","Shows when nine computer rooms at LiU are booked, straight from TimeEdit."),"https://philip4500.github.io/lediga-salar/",t("Öppna sidan","Open the site"))}
+{tile(p,"salar","w3",img(p,"salar",t("Mobilvy som visar vilka datorsalar som är bokade","Phone view showing which computer rooms are booked"),"(min-width:900px) 300px, 60vw"),t("Lediga datorsalar","Available computer rooms"),t("Visar när nio datorsalar på LiU är bokade, direkt ur TimeEdit.","Shows when nine computer rooms at LiU are booked, straight from TimeEdit."),"https://philip4500.github.io/lediga-salar/",t("Öppna sidan","Open the site"))}
 </ul>
 </section>
 
@@ -188,26 +188,25 @@ def case(p, title, intro, facts, body, desc=None, scripts=(), nxt=None):
 def formula(p):
     t = p.t
     return case(p, "LiU Formula Student",
-        t("Vingarna ska ge marktryck utan att böjas för mycket. Jag leder gruppen som konstruerar det som bär upp dem.","The wings have to generate downforce without bending too much. I lead the group that designs the structure holding them up."),
-        [(t("Roll","Role"),t("Aerodynamics Mechanical Design Lead sedan september 2026","Aerodynamics Mechanical Design Lead since September 2026")),(t("Team","Team"),t("5 ingenjörsstudenter","5 engineering students")),(t("Period","Period"),t("September 2025 – nu","September 2025 – present")),(t("Verktyg","Tools"),t("PTC Creo, FEM","PTC Creo, FEA"))],
+        t("Vingarna ska ge marktryck utan att böjas för mycket. Jag leder gruppen som konstruerar det som bär upp dem.","The wings have to generate downforce without bending too much. I lead the group that designs the structure carrying them."),
+        [(t("Roll","Role"),"Aerodynamics Mechanical Design Lead"),(t("Min grupp","My group"),t("5 ingenjörsstudenter","5 engineering students")),(t("Period","Period"),t("September 2025 – nu","September 2025 – present")),(t("Verktyg","Tools"),t("PTC Creo, FEM","PTC Creo, FEA"))],
         f"""
 <section class="wrap text"><h2>{t("Mitt ansvar","What I am responsible for")}</h2>
 <p>{t("Formula Student är en tävling där studentteam konstruerar, bygger och kör en egen racerbil. Jag började i aeroteamet i september 2025 och leder sedan september 2026 den mekaniska konstruktionen: allt som bär upp vingarna och fäster dem i bilen.","Formula Student is a competition where student teams design, build and race their own car. I joined the aero team in September 2025 and have led its mechanical design since September 2026: everything that carries the wings and fixes them to the car.")}</p>
 <ul>
 <li>{t("Konstruerar lätta strukturer och infästningar i kolfiber och aluminium i PTC Creo.","I design light structures and mounts in carbon fibre and aluminium in PTC Creo.")}</li>
-<li>{t("Ansvarar för att de dimensioneras med FEM mot regelbokens krav på nedböjning.","I am responsible for making sure they are sized with FEA to meet the deflection limits in the rules.")}</li>
-<li>{t("Ansvarar för att FEM-modellerna valideras med materialprovning.","I am responsible for making sure the FEA models are validated by material testing.")}</li>
+<li>{t("Ansvarar för att delarna dimensioneras med FEM mot regelbokens krav på nedböjning och att modellerna kontrolleras med materialprovning.","I am responsible for sizing the parts with FEA against the deflection limits in the rules, and for checking the models with material tests.")}</li>
 </ul></section>
 <section class="wrap demo" data-beam>
 <div class="dtext"><h2>{t("Kravet: 200 N, högst 10 mm","The rule: 200 N, no more than 10 mm")}</h2>
-<p>{t("Regel T 8.3.1 säger att varje aerodynamisk del ska klara 200 N på en yta av minst 225 cm² och får böjas ner högst 10 mm. Prova själv på en enkel platta mellan två fästen.","Rule T 8.3.1 says every aerodynamic device must withstand 200 N over at least 225 cm² and deflect no more than 10 mm. Try it on a simple plate between two mounts.")}</p>
+<p>{t("Regel T 8.3.1 säger att varje aerodynamisk del ska klara 200 N på en yta av minst 225 cm² och får böjas ner högst 10 mm.<span class='js'> Prova själv på en enkel platta mellan två fästen.</span>","Rule T 8.3.1 says every aerodynamic device must withstand 200 N over at least 225 cm² and deflect no more than 10 mm.<span class='js'> Try it on a simple plate between two mounts.</span>")}</p>
 <p>{t("Med 400 mm mellan fästena klarar 3 mm aluminium inte kravet, men 3,5 mm gör det. Kolfiberplattan i exemplet är mindre styv än aluminium vid samma tjocklek, men klarar ändå kravet med 43 % lägre vikt.","With 400 mm between the mounts, 3 mm aluminium fails but 3.5 mm passes. The carbon-fibre plate in this example is less stiff than aluminium at the same thickness, yet still meets the rule at 43% lower weight.")}</p></div>
 <div class="panel">
 <svg viewBox="0 0 720 172" role="img" aria-label="{t("Plattan böjs av lasten mellan två stöd","The plate bending under load between two supports")}">
 <g class="sup"><path data-svg="a" d="M0 1l-12 22h24z"/><path data-svg="b" d="M0 1l-12 22h24z"/></g>
 <g class="limit"><path data-svg="limit" d=""/><text data-svg="lab">10 mm</text></g>
 <polygon data-svg="beam" class="bm" points=""/>
-<g data-svg="load" class="ld"><path d="M265 44H415M265 44V84M315 44V84M365 44V84M415 44V84"/><path class="hd" d="M265 91l-5-10h10zM315 91l-5-10h10zM365 91l-5-10h10zM415 91l-5-10h10z"/><text x="340" y="34" text-anchor="middle">200 N</text></g>
+<g data-svg="load" class="ld"><path data-svg="stem" d=""/><path data-svg="head" class="hd" d=""/><text x="340" y="34" text-anchor="middle">200 N</text></g>
 </svg>
 <fieldset class="seg three"><legend class="vh">Material</legend><label><input type="radio" name="mat" value="al" checked><span>Aluminium</span></label><label><input type="radio" name="mat" value="st"><span>{t("Stål","Steel")}</span></label><label><input type="radio" name="mat" value="cf"><span>{t("Kolfiber","Carbon fibre")}</span></label></fieldset>
 <label class="sl"><span>{t("Avstånd mellan fästen","Distance between mounts")} <b data-out="span"></b></span><input type="range" name="span" min="200" max="600" step="10" value="400"></label>
@@ -215,8 +214,8 @@ def formula(p):
 <dl class="res"><div><dt>{t("Nedböjning","Deflection")}</dt><dd data-out="d"></dd></div><div><dt>{t("Vikt","Weight")}</dt><dd data-out="m"></dd></div><div><dt>{t("Regelkrav","Rule")}</dt><dd class="verdict" data-out="verdict" data-ok="{t("Klarar","Passes")}" data-fail="{t("Klarar inte","Fails")}"></dd></div></dl><p class="vh" role="status"></p>
 <p class="fine">{t("Förenklat räkneexempel med balkteori: fritt upplagd platta, 150 mm bred, last på de mittersta 150 mm. E-modul 70, 210 och 50 GPa (antaget kvasiisotropt laminat). Bara nedböjningen kontrolleras, inte hållfastheten. Inte teamets data.","Simplified example using beam theory: simply supported plate, 150 mm wide, load on the middle 150 mm. Young’s modulus 70, 210 and 50 GPa (assumed quasi-isotropic laminate). Only deflection is checked, not strength. Not team data.")}</p>
 </div></section>
-<section class="wrap text"><h2>{t("Mindre tid på ritningar","Less time on drawings")}</h2>
-<p>{t(f'Varje plåtdetalj behöver en ritning och en skärfil. Därför tog jag fram ett <a href="{p.home}ritningsverktyg/">verktyg som gör båda</a> direkt från CAD-filen och kontrollerar att detaljen går att skära.',f'Every sheet-metal part needs a drawing and a cutting file. So I created a <a href="{p.home}ritningsverktyg/">tool that makes both</a> straight from the CAD file and checks that the part can be cut.')}</p>
+<section class="wrap text"><h2>{t("Ritning och skärfil ur samma CAD-fil","Drawing and cutting file from one CAD file")}</h2>
+<p>{t(f'Varje plåtdetalj behöver en ritning och en skärfil. Därför tog jag fram ett <a href="{p.home}ritningsverktyg/">verktyg som gör båda</a> direkt från CAD-filen och stoppar detaljer som bryter mot ritningsreglerna.',f'Every sheet-metal part needs a drawing and a cutting file. So I created a <a href="{p.home}ritningsverktyg/">tool that makes both</a> straight from the CAD file and stops parts that break the drawing rules.')}</p>
 <p class="note">{t("Teamets CAD och resultat visas inte här, eftersom bilen fortfarande är under utveckling.","Team CAD and results are not shown here, because the car is still being developed.")}</p></section>""",
         scripts=("beam",), nxt=("ritningsverktyg", t("Ritningsverktyget","The drawing tool")))
 
@@ -237,21 +236,21 @@ def drawing(p):
 <p>{t("Utfälld längd och bredd är jämförda med Creo på tre detaljer från förra årets bil. Skillnaden var högst 0,001 mm.","The unfolded length and width were compared with Creo on three parts from last year’s car. The difference was 0.001 mm at most.")}</p>
 <p>{t("Det visar att verktyget räknar som Creo, inte att den bockade detaljen blir exakt rätt. Det beror också på materialet och bockverktyget.","This shows that the tool calculates like Creo, not that the bent part comes out exactly right. That also depends on the material and the bending tools.")}</p></section>
 <section class="wrap split wideimg">
-<div class="text"><h2>{t("Stoppar fel före verkstaden","Catches errors before the workshop does")}</h2>
-<p>{t("En fel ritning är värre än ingen. Därför får varje detalj en status och en rapport som börjar med problemen.","A wrong drawing is worse than no drawing. So every part gets a status and a report that starts with the problems.")}</p></div>
+<div class="text"><h2>{t("Stoppar fel innan de når verkstaden","Catches errors before the workshop does")}</h2>
+<p>{t("Varje detalj får en status och en rapport som börjar med problemen.","Every part gets a status and a report that starts with the problems.")}</p></div>
 {fig(img(p,"ritning-stopp",t("Samma detalj stoppad, med ett skarpt hörn inringat i rött och stämpeln Not for manufacture","The same part stopped, with a sharp corner circled in red and stamped Not for manufacture"),"(min-width:900px) 700px, 100vw"),t("Ett hörn saknar radie. Ingen skärfil skapas och felet ringas in.","One corner has no radius. No cutting file is made and the fault is circled."),"paper")}
 </section>
 <section class="wrap text"><h2>{t("Reglerna","The rules")}</h2>
 <ul>
-<li>{t("Hörn utanför bockarna med mindre radie än 0,2 mm stoppar detaljen, eftersom de inte går att skära.","Corners outside the bends with a radius below 0.2 mm stop the part, because they cannot be cut.")}</li>
-<li>{t("En tjocklek som teamet aldrig använder flaggas, tillsammans med detaljerna den sitter ihop med.","A thickness the team never uses is flagged, along with the parts it fits into.")}</li>
+<li>{t("Hörn utanför bockarna med mindre radie än 0,2 mm stoppar detaljen, tills någon har rättat modellen.","Corners outside the bends with a radius below 0.2 mm stop the part until someone has corrected the model.")}</li>
+<li>{t("Om en detalj har en tjocklek som teamet aldrig använder flaggas den, och även detaljerna den sitter ihop med.","If a part has a thickness the team never uses, it is flagged, along with the parts it fits into.")}</li>
 <li>{t("Höger- och vänsterdetaljer jämförs så att de är lika tjocka.","Left and right parts are compared so that they have the same thickness.")}</li>
-<li>{t("”Checked by” lämnas alltid tomt. Där ska en människa skriva under.","“Checked by” is always left empty. A person has to sign there.")}</li>
+<li>{t("”Checked by” lämnas alltid tomt. Den som granskar ritningen skriver under själv.","“Checked by” is always left empty. Whoever checks the drawing signs it.")}</li>
 </ul>
 <h2>{t("Så är verktyget byggt","How it was built")}</h2>
 <p>{t("Jag bestämde vad verktyget ska göra, satte reglerna och granskade resultaten mot riktiga detaljer. Reglerna bygger på teamets egna ritningar av 41 detaljer från förra årets bil. Koden är skriven med Claude Code.","I decided what the tool should do, set the rules and reviewed the results against real parts. The rules are based on the team’s own drawings of 41 parts from last year’s car. The code was written with Claude Code.")}</p>
 <p>{t("Teamet kan använda det utan att installera något: ladda upp en STEP-fil på GitHub och hämta ritningarna som en zip-fil.","Teammates can use it without installing anything: upload a STEP file to GitHub and download the drawings as a zip file.")}</p>
-<p class="note">{t("Fästet på den här sidan är en påhittad demodetalj som har körts genom verktyget. Kontaktuppgifterna i ritningshuvudet är borttagna.","The bracket on this page is a made-up demo part that was run through the tool. The contact details in the title block have been removed.")}</p></section>""",
+<p class="note">{t("Fästet på den här sidan är en påhittad demodetalj som har körts genom verktyget. Kontaktuppgifterna i ritningshuvudet och en rubrikrad på den stoppade ritningen är borttagna.","The bracket on this page is a made-up demo part that was run through the tool. The contact details in the title block and a heading line on the stopped drawing have been removed.")}</p></section>""",
         scripts=("unfold",), nxt=("rc-flygplan", t("Två RC-flygplan","Two RC aircraft")))
 
 def planes(p):
@@ -261,17 +260,17 @@ def planes(p):
         [(t("Period","Period"),"2025 – 2026"),(t("Material","Material"),t("LW-PLA, PETG, kolfiber","LW-PLA, PETG, carbon fibre")),(t("Gjorde själv","I did"),t("CAD, 3D-printning, elektronik, montering","CAD, 3D printing, electronics, assembly"))],
         f"""
 <section class="wrap full">{fig(img(p,"sd1",t("Det andra flygplanet ovanifrån med radiosändare","The second aircraft from above with its transmitter"),"(min-width:1100px) 1080px, 100vw",True,vt="sd1"),t("Det andra flygplanet, färdigbyggt.","The second aircraft, fully built."))}</section>
-<section class="wrap text"><h2>{t("Ett: inspirerat av Viggen","One: inspired by the Viggen")}</h2>
+<section class="wrap text"><h2>{t("Plan 1: inspirerat av Viggen","Aircraft 1: inspired by the Viggen")}</h2>
 <p>{t("I januari 2025 började jag rita ett flygplan inspirerat av Viggen, runt en fläktmotor på 50 mm. Skrovet 3D-printades i 12 delar i LW-PLA, en plast som skummar i skrivaren och blir lätt.","In January 2025 I started designing an aircraft inspired by the Saab Viggen, around a 50 mm ducted fan. The airframe was 3D-printed in 12 parts in LW-PLA, a plastic that foams in the printer and comes out light.")}</p></section>
 <section class="wrap pair">
 {fig(img(p,"viggen",t("Vitt Viggen-inspirerat flygplan på ett bord","White Viggen-inspired aircraft on a table"),S),t("Flygklart.","Ready to fly."))}
-{fig(img(p,"viggen-delar",t("Utskrivna skrov- och vingdelar bredvid en telefon","Printed fuselage and wing parts next to a phone"),S),t("Utskrivna delar, med en telefon som skala.","Printed parts, with a phone for scale."))}
+{fig(img(p,"viggen-delar",t("Utskrivna skrov- och vingdelar bredvid en telefon","Printed fuselage and wing parts next to a phone"),S),t("Utskrivna delar, med en telefon som storleksreferens.","Printed parts, with a phone for scale."))}
 </section>
 <section class="wrap split"><div class="text"><h2>{t("Kraschen","The crash")}</h2>
 <p>{t("Planet hade bara två roder, styrda av servon i vingarna via stötstänger. Det gjorde planet både svårare att bygga och mindre pålitligt. Vid testflygningen kraschade det kort efter start.","The aircraft had only two control surfaces, driven by servos in the wings through pushrods. That made it both harder to build and less reliable. On the test flight it crashed shortly after take-off.")}</p></div>
 {fig(img(p,"viggen-krasch",t("Det havererade planet i en bagagelucka","The crashed aircraft in the boot of a car"),"(min-width:900px) 440px, 100vw"),t("Efter testflygningen.","After the test flight."))}
 </section>
-<section class="wrap split"><div class="text"><h2>{t("Två: det jag ändrade","Two: what I changed")}</h2>
+<section class="wrap split"><div class="text"><h2>{t("Plan 2: det jag ändrade","Aircraft 2: what I changed")}</h2>
 <ul><li>{t("Stor, rak vinge: mer lyftkraft och bättre kontroll i låg fart.","A large, straight wing: more lift and better control at low speed.")}</li><li>{t("Propeller och traditionell flygkropp i stället för fläkt i ett deltaskrov.","A propeller and conventional fuselage instead of a ducted fan in a delta airframe.")}</li><li>{t("Kolfiberstav längs vingen som förstärkning.","A carbon-fibre rod along the wing as reinforcement.")}</li><li>{t("PETG i roder och delar som ska tåla värme och last, LW-PLA i resten för låg vikt.","PETG for control surfaces and parts that must take heat and load, LW-PLA elsewhere to save weight.")}</li></ul></div>
 {fig(img(p,"sd1-cad",t("CAD-modell med genomskinlig vinge som visar kolfiberstav, servo och roder","CAD model with a see-through wing showing the carbon rod, servo and control surface"),S),t("Vingens inre: kolfiberstav, servo och roder.","Inside the wing: carbon rod, servo and control surface."))}
 </section>""", nxt=("simracing-ratt", t("Simracingratt","Sim racing wheel")))
@@ -287,22 +286,22 @@ def wheel(p):
 <p>{t("Jag valde elektronik och rattbas först och ritade sedan ratten så att allt fick plats. Skrivarens byggvolym räckte inte till hela ratten, så handtagen 3D-printades separat. Det gör också att de går att byta när de slits.","I chose the electronics and wheel base first and then designed the wheel so that everything fitted. My printer was too small for the whole wheel, so the grips were printed separately. That also means they can be replaced when they wear out.")}</p></section>
 <section class="wrap pair">
 {fig(img(p,"ratt-prototyp",t("Ratten i blå plast med monterade knappar","The wheel in blue plastic with buttons fitted"),S),t("Under bygget, med knapparna på plats.","During the build, with the buttons in place."))}
-{fig(img(p,"ratt-el",t("Ratten öppen på arbetsbänken med lödda kablar","The wheel open on the bench with soldered wiring"),S),t("Lödning av knappar och potentiometrar.","Soldering the buttons and potentiometers."))}
+{fig(img(p,"ratt-bak",t("Rattens baksida med guldfärgat snabbfäste","The back of the wheel with a gold quick release"),S),t("Baksidan med snabbfästet mot rattbasen.","The back, with the quick release for the wheel base."))}
 </section>
-<section class="wrap split"><div class="text"><h2>{t("Elektroniken","The electronics")}</h2><p>{t("En Arduino Pro Micro läser av 12 knappar och 2 potentiometrar och skickar signalerna till datorn. På baksidan sitter snabbfästet mot rattbasen.","An Arduino Pro Micro reads 12 buttons and 2 potentiometers and sends the signals to the computer. The quick release for the wheel base is on the back.")}</p></div>
-{fig(img(p,"ratt-bak",t("Rattens baksida med guldfärgat snabbfäste","The back of the wheel with a gold quick release"),S))}</section>""", nxt=("mug-stacker","Mug Stacker"))
+<section class="wrap split"><div class="text"><h2>{t("Elektroniken","The electronics")}</h2><p>{t("En Arduino Pro Micro läser av reglagen och skickar signalerna till datorn.","An Arduino Pro Micro reads the controls and sends the signals to the computer.")}</p></div>
+{fig(img(p,"ratt-el",t("Ratten öppen på arbetsbänken med lödda kablar","The wheel open on the bench with soldered wiring"),S),t("Lödning av knappar och potentiometrar.","Soldering the buttons and potentiometers."))}</section>""", nxt=("mug-stacker","Mug Stacker"))
 
 def mug(p):
     t = p.t; S = "(min-width:900px) 540px, 100vw"
     return case(p, "Mug Stacker",
         t("Muggar som inte går att stapla behöver bara en ring emellan. Verktyget ritar den åt dig.","Mugs that will not stack just need a ring in between. The tool designs it for you."),
-        [(t("Period","Period"),"December 2026"),(t("Format","Formats"),"STL, 3MF, STEP, DXF, SVG"),(t("Teknik","Built with"),"JavaScript, three.js"),(t("Licens","Licence"),t("MIT, öppen källkod","MIT, open source"))],
+        [(t("Period","Period"),"December 2026"),(t("Format","Formats"),"STL, 3MF, STEP, DXF, SVG"),(t("Teknik","Built with"),t("JavaScript, skriven med Claude Code","JavaScript, written with Claude Code")),(t("Licens","Licence"),t("MIT, öppen källkod","MIT, open source"))],
         f"""
 <section class="wrap full"><p class="acts"><a class="btn solid" href="https://philip4500.github.io/mug-stacker/">{t("Öppna verktyget","Open the tool")}</a><a class="btn" href="https://github.com/philip4500/mug-stacker">{t("Se koden på GitHub","View the code on GitHub")}</a></p>
 {fig(img(p,"mugg-ui",t("Verktygets gränssnitt med 3D-vy och inställningar","The tool’s interface with 3D view and settings"),"(min-width:1100px) 1080px, 100vw",True,vt="mugg"))}</section>
 <section class="wrap split"><div class="text"><h2>{t("Två mått räcker","Two measurements are enough")}</h2>
 <p>{t("Mät muggens öppning och fot. Mellanlägget ritas om direkt och visas mellan två muggar innan något skrivs ut.","Measure the opening and the foot of the mug. The spacer updates instantly and is shown between two mugs before anything is printed.")}</p>
-<ul><li>{t("Färdiga mönster eller egen DXF eller SVG.","Ready-made patterns, or your own DXF or SVG.")}</li><li>{t("Lösa bitar i mönstret binds ihop med bryggor.","Loose pieces in the pattern are tied in with bridges.")}</li><li>{t("Varnar för detaljer som är för tunna att skriva ut.","Warns about features too thin to print.")}</li><li>{t("Med en liten provring kan du testa passformen först.","A small test ring lets you check the fit first.")}</li></ul></div>
+<ul><li>{t("Färdiga mönster eller egen DXF eller SVG.","Ready-made patterns, or your own DXF or SVG.")}</li><li>{t("Lösa bitar i mönstret binds ihop med bryggor.","Loose pieces in the pattern are joined by bridges.")}</li><li>{t("Varnar för detaljer som är för tunna att skriva ut.","Warns about features too thin to print.")}</li><li>{t("Med en liten provring kan du testa passformen först.","A small test ring lets you check the fit first.")}</li></ul></div>
 {fig(img(p,"mugg-staplad",t("Två genomskinliga muggar staplade med mellanlägget emellan","Two see-through mugs stacked with the spacer in between"),S))}</section>
 <section class="wrap text"><p>{t("Allt körs i webbläsaren, så uppladdade filer lämnar aldrig datorn. Koden är skriven med Claude Code; idé och krav är mina.","Everything runs in the browser, so uploaded files never leave your computer. The code was written with Claude Code; the idea and requirements are mine.")}</p></section>""", nxt=("robotben", t("Robotben","Robot leg")))
 
@@ -323,7 +322,7 @@ def car(p):
         [(t("Sammanhang","Context"),t("Gymnasiearbete, Hitachigymnasiet","Final project, Hitachigymnasiet")),(t("Styrning","Control"),"Arduino"),(t("Tillverkning","Made with"),t("Lego och 3D-printning","Lego and 3D printing"))],
         f"""
 <section class="wrap full">{fig(img(p,"bil-fram",t("Den färdiga bilen framifrån, röd med gula blixtar","The finished car from the front, red with yellow lightning"),"(min-width:1100px) 1080px, 100vw",True,vt="bil"))}</section>
-<section class="wrap text"><h2>{t("En växellåda som fungerar","A gearbox that works")}</h2><p>{t("Att skriva ut delarna gav mycket större frihet än att bygga i Lego. Det gjorde det möjligt att konstruera en fungerande växellåda.","Printing the parts gave far more freedom than building in Lego. That made it possible to design a working gearbox.")}</p></section>
+<section class="wrap text"><h2>{t("Växellådan","The gearbox")}</h2><p>{t("Att skriva ut delarna gav mycket större frihet än att bygga i Lego. Det gjorde det möjligt att konstruera en fungerande växellåda.","Printing the parts gave far more freedom than building in Lego. That made it possible to design a working gearbox.")}</p></section>
 <section class="wrap pair low">
 {fig(img(p,"bil-cad",t("CAD-modell med genomskinlig kaross som visar Lego-stomme och växellåda","CAD model with a see-through body showing the Lego frame and gearbox"),S),t("CAD utan motorer, batteri och Arduino.","CAD without motors, battery and Arduino."))}
 {fig(img(p,"bil-bak",t("Den färdiga bilen bakifrån","The finished car from behind"),S),t("Målad och monterad.","Painted and assembled."))}
@@ -338,11 +337,11 @@ def cv(p):
     pdf = f"philip-tangerstad-cv-{p.lang}.pdf"
     body = f"""<article class="cv wrap">
 <p class="acts noprint"><a class="btn solid" href="{p.up}assets/{pdf}" download>{t("Ladda ner som PDF","Download as PDF")}</a></p>
-<header><h1>Philip Tängerstad</h1><p>{t("Civilingenjörsstudent i maskinteknik, Linköping","Student in a five-year MSc programme in Mechanical Engineering, Linköping, Sweden")}</p>
-<p class="ct"><a href="mailto:{MAIL}">{MAIL}</a> <a href="tel:{TEL}">{t("073-268 41 98","+46 73 268 41 98")}</a> <a href="{LINKEDIN}">LinkedIn</a> <a href="{SITE}/{t("","en/")}">philip4500.github.io</a></p></header>
+<header><h1>Philip Tängerstad</h1><p>{t("Civilingenjörsstudent i maskinteknik, årskurs 3, Linköping","Third-year student, five-year MSc in Mechanical Engineering, Linköping, Sweden")}</p>
+<p class="ct"><a href="mailto:{MAIL}">{MAIL}</a> <a href="tel:{TEL}">{t("073-268 41 98","+46 73 268 41 98")}</a> <a href="{LINKEDIN}"><span class="scr">LinkedIn</span><span class="prt">linkedin.com/in/philip-tängerstad</span></a> <a href="{SITE}/{t("","en/")}">philip4500.github.io</a></p></header>
 <section><h2>{t("Erfarenhet","Experience")}</h2>
 {row("LiU Formula Student", t("Sep 2025 – nu","Sep 2025 – present"), "Aerodynamics Mechanical Design Lead, Linköping", li(
- t("Leder sedan september 2026 fem ingenjörsstudenter och ansvarar för aeropaketets bärande strukturer och infästningar.","Have led five engineering students since September 2026, with responsibility for the structure and mounting of the aerodynamics package."),
+ t("Leder sedan september 2026 fem ingenjörsstudenter och ansvarar för aeropaketets bärande strukturer och infästningar.","Lead five engineering students (since September 2026) and am responsible for the structure and mounting of the aerodynamics package."),
  t("Konstruerar lätta strukturer och infästningar i kolfiber och aluminium i PTC Creo.","Design light structures and mounts in carbon fibre and aluminium in PTC Creo."),
  t("Ansvarar för dimensionering med FEM mot regelbokens krav på nedböjning, och för att modellerna valideras med materialprovning.","Responsible for making sure parts are sized with FEA to meet the deflection limits in the rules, and that the models are validated by material testing."),
  t("Tog fram ett verktyg (Python, kodat med Claude Code) som gör ritningar och skärfiler från CAD-filer.","Created a tool (Python, coded with Claude Code) that makes drawings and cutting files from CAD files."),
@@ -375,7 +374,7 @@ PAGES = {"": home, "formula-student/": formula, "ritningsverktyg/": drawing, "rc
 
 def tidy(h):
     """Keep '3D-' words and number + unit on one line."""
-    h = re.sub(r"3D-(?=[a-zåäö])", "3D\u2011", h)
+    h = re.sub(r"\b(3D|CAD|AI|FEM|STEP)-(?=[a-zåäö])", "\\1\u2011", h).replace(" × ", "\u00a0×\u00a0")
     return re.sub(r"(\d) (mm|cm²|N|GPa|%|g)\b", "\\1\u00a0\\2", h)
 
 if __name__ == "__main__":

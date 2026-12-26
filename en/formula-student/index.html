@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LiU Formula Student – Philip Tängerstad</title>
-<meta name="description" content="The wings have to generate downforce without bending too much. I lead the group that designs the structure holding them up.">
+<meta name="description" content="The wings have to generate downforce without bending too much. I lead the group that designs the structure carrying them.">
 <link rel="canonical" href="https://philip4500.github.io/en/formula-student/">
 <link rel="alternate" hreflang="sv" href="https://philip4500.github.io/formula-student/"><link rel="alternate" hreflang="en" href="https://philip4500.github.io/en/formula-student/"><link rel="alternate" hreflang="x-default" href="https://philip4500.github.io/formula-student/">
-<meta property="og:title" content="LiU Formula Student – Philip Tängerstad"><meta property="og:description" content="The wings have to generate downforce without bending too much. I lead the group that designs the structure holding them up."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/en/formula-student/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og-en.png">
+<meta property="og:title" content="LiU Formula Student – Philip Tängerstad"><meta property="og:description" content="The wings have to generate downforce without bending too much. I lead the group that designs the structure carrying them."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/en/formula-student/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og-en.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/style.css?v=2">
-<script type="module" src="../../assets/js/beam.js?v=2"></script>
-<noscript><style>.tunnel,.demo .panel{display:none}</style></noscript>
+<link rel="stylesheet" href="../../assets/style.css?v=3">
+<script type="module" src="../../assets/js/beam.js?v=3"></script>
+<noscript><style>.tunnel,.demo .panel,.js,.air{display:none!important}.demo{grid-template-columns:1fr!important}.hero{min-height:0!important;grid-template-rows:auto!important}</style></noscript>
 <script data-goatcounter="https://tangerstad-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="">
@@ -27,24 +27,23 @@
 <a class="lang" href="../../formula-student/" hreflang="sv" lang="sv" aria-label="Svensk version">SV</a>
 </nav></header>
 <main id="main">
-<article class="case"><header class="wrap"><h1>LiU Formula Student</h1><p class="big">The wings have to generate downforce without bending too much. I lead the group that designs the structure holding them up.</p><dl class="facts"><div><dt>Role</dt><dd>Aerodynamics Mechanical Design Lead since September 2026</dd></div><div><dt>Team</dt><dd>5 engineering students</dd></div><div><dt>Period</dt><dd>September 2025 – present</dd></div><div><dt>Tools</dt><dd>PTC Creo, FEA</dd></div></dl></header>
+<article class="case"><header class="wrap"><h1>LiU Formula Student</h1><p class="big">The wings have to generate downforce without bending too much. I lead the group that designs the structure carrying them.</p><dl class="facts"><div><dt>Role</dt><dd>Aerodynamics Mechanical Design Lead</dd></div><div><dt>My group</dt><dd>5 engineering students</dd></div><div><dt>Period</dt><dd>September 2025 – present</dd></div><div><dt>Tools</dt><dd>PTC Creo, FEA</dd></div></dl></header>
 <section class="wrap text"><h2>What I am responsible for</h2>
 <p>Formula Student is a competition where student teams design, build and race their own car. I joined the aero team in September 2025 and have led its mechanical design since September 2026: everything that carries the wings and fixes them to the car.</p>
 <ul>
 <li>I design light structures and mounts in carbon fibre and aluminium in PTC Creo.</li>
-<li>I am responsible for making sure they are sized with FEA to meet the deflection limits in the rules.</li>
-<li>I am responsible for making sure the FEA models are validated by material testing.</li>
+<li>I am responsible for sizing the parts with FEA against the deflection limits in the rules, and for checking the models with material tests.</li>
 </ul></section>
 <section class="wrap demo" data-beam>
 <div class="dtext"><h2>The rule: 200 N, no more than 10 mm</h2>
-<p>Rule T 8.3.1 says every aerodynamic device must withstand 200 N over at least 225 cm² and deflect no more than 10 mm. Try it on a simple plate between two mounts.</p>
+<p>Rule T 8.3.1 says every aerodynamic device must withstand 200 N over at least 225 cm² and deflect no more than 10 mm.<span class='js'> Try it on a simple plate between two mounts.</span></p>
 <p>With 400 mm between the mounts, 3 mm aluminium fails but 3.5 mm passes. The carbon-fibre plate in this example is less stiff than aluminium at the same thickness, yet still meets the rule at 43% lower weight.</p></div>
 <div class="panel">
 <svg viewBox="0 0 720 172" role="img" aria-label="The plate bending under load between two supports">
 <g class="sup"><path data-svg="a" d="M0 1l-12 22h24z"/><path data-svg="b" d="M0 1l-12 22h24z"/></g>
 <g class="limit"><path data-svg="limit" d=""/><text data-svg="lab">10 mm</text></g>
 <polygon data-svg="beam" class="bm" points=""/>
-<g data-svg="load" class="ld"><path d="M265 44H415M265 44V84M315 44V84M365 44V84M415 44V84"/><path class="hd" d="M265 91l-5-10h10zM315 91l-5-10h10zM365 91l-5-10h10zM415 91l-5-10h10z"/><text x="340" y="34" text-anchor="middle">200 N</text></g>
+<g data-svg="load" class="ld"><path data-svg="stem" d=""/><path data-svg="head" class="hd" d=""/><text x="340" y="34" text-anchor="middle">200 N</text></g>
 </svg>
 <fieldset class="seg three"><legend class="vh">Material</legend><label><input type="radio" name="mat" value="al" checked><span>Aluminium</span></label><label><input type="radio" name="mat" value="st"><span>Steel</span></label><label><input type="radio" name="mat" value="cf"><span>Carbon fibre</span></label></fieldset>
 <label class="sl"><span>Distance between mounts <b data-out="span"></b></span><input type="range" name="span" min="200" max="600" step="10" value="400"></label>
@@ -52,8 +51,8 @@
 <dl class="res"><div><dt>Deflection</dt><dd data-out="d"></dd></div><div><dt>Weight</dt><dd data-out="m"></dd></div><div><dt>Rule</dt><dd class="verdict" data-out="verdict" data-ok="Passes" data-fail="Fails"></dd></div></dl><p class="vh" role="status"></p>
 <p class="fine">Simplified example using beam theory: simply supported plate, 150 mm wide, load on the middle 150 mm. Young’s modulus 70, 210 and 50 GPa (assumed quasi-isotropic laminate). Only deflection is checked, not strength. Not team data.</p>
 </div></section>
-<section class="wrap text"><h2>Less time on drawings</h2>
-<p>Every sheet-metal part needs a drawing and a cutting file. So I created a <a href="../ritningsverktyg/">tool that makes both</a> straight from the CAD file and checks that the part can be cut.</p>
+<section class="wrap text"><h2>Drawing and cutting file from one CAD file</h2>
+<p>Every sheet-metal part needs a drawing and a cutting file. So I created a <a href="../ritningsverktyg/">tool that makes both</a> straight from the CAD file and stops parts that break the drawing rules.</p>
 <p class="note">Team CAD and results are not shown here, because the car is still being developed.</p></section></article><nav class="next wrap" aria-label="Next project"><a href="../ritningsverktyg/"><span>Next project</span><b>The drawing tool</b></a></nav>
 </main>
 <footer class="foot" id="kontakt">

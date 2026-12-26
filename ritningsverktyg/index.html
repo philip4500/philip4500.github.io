@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ritningsverktyget – Philip Tängerstad</title>
-<meta name="description" content="En STEP-fil in. En måttsatt A3-ritning och en skärfil till vattenskäraren ut.">
+<meta name="description" content="En STEP‑fil in. En måttsatt A3-ritning och en skärfil till vattenskäraren ut.">
 <link rel="canonical" href="https://philip4500.github.io/ritningsverktyg/">
 <link rel="alternate" hreflang="sv" href="https://philip4500.github.io/ritningsverktyg/"><link rel="alternate" hreflang="en" href="https://philip4500.github.io/en/ritningsverktyg/"><link rel="alternate" hreflang="x-default" href="https://philip4500.github.io/ritningsverktyg/">
-<meta property="og:title" content="Ritningsverktyget – Philip Tängerstad"><meta property="og:description" content="En STEP-fil in. En måttsatt A3-ritning och en skärfil till vattenskäraren ut."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/ritningsverktyg/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og.png">
+<meta property="og:title" content="Ritningsverktyget – Philip Tängerstad"><meta property="og:description" content="En STEP‑fil in. En måttsatt A3-ritning och en skärfil till vattenskäraren ut."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/ritningsverktyg/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=2">
-<script type="module" src="../assets/js/unfold.js?v=2"></script>
-<noscript><style>.tunnel,.demo .panel{display:none}</style></noscript>
+<link rel="stylesheet" href="../assets/style.css?v=3">
+<script type="module" src="../assets/js/unfold.js?v=3"></script>
+<noscript><style>.tunnel,.demo .panel,.js,.air{display:none!important}.demo{grid-template-columns:1fr!important}.hero{min-height:0!important;grid-template-rows:auto!important}</style></noscript>
 <script data-goatcounter="https://tangerstad-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="">
@@ -27,7 +27,7 @@
 <a class="lang" href="../en/ritningsverktyg/" hreflang="en" lang="en" aria-label="English version">EN</a>
 </nav></header>
 <main id="main">
-<article class="case"><header class="wrap"><h1>Ritningsverktyget</h1><p class="big">En STEP-fil in. En måttsatt A3-ritning och en skärfil till vattenskäraren ut.</p><dl class="facts"><div><dt>Min roll</dt><dd>Krav, ritningsregler, test</dd></div><div><dt>Kod</dt><dd>Python, skriven med Claude Code</dd></div><div><dt>Används till</dt><dd>Plåtdetaljer i Formula Student</dd></div><div><dt>Period</dt><dd>November 2026 – nu</dd></div></dl></header>
+<article class="case"><header class="wrap"><h1>Ritningsverktyget</h1><p class="big">En STEP‑fil in. En måttsatt A3-ritning och en skärfil till vattenskäraren ut.</p><dl class="facts"><div><dt>Min roll</dt><dd>Krav, ritningsregler, test</dd></div><div><dt>Kod</dt><dd>Python, skriven med Claude Code</dd></div><div><dt>Används till</dt><dd>Plåtdetaljer i Formula Student</dd></div><div><dt>Period</dt><dd>November 2026 – nu</dd></div></dl></header>
 <section class="wrap full"><figure class="paper"><img src="../assets/img/ritning-1000.webp" srcset="../assets/img/ritning-1000.webp 1000w, ../assets/img/ritning-2000.webp 2000w" sizes="(min-width:1100px) 1080px, 100vw" width="2000" height="1414" alt="A3-ritning av ett plåtfäste med tre vyer, mått, hål, bockradie och ifyllt ritningshuvud" fetchpriority="high"><figcaption>Direkt ur verktyget. Vyer, mått, skala och ritningshuvud fylls i automatiskt.</figcaption></figure></section>
 <section class="wrap demo" data-unfold>
 <div class="dtext"><h2>Bockad detalj, platt skärfil</h2>
@@ -39,21 +39,21 @@
 <p>Utfälld längd och bredd är jämförda med Creo på tre detaljer från förra årets bil. Skillnaden var högst 0,001 mm.</p>
 <p>Det visar att verktyget räknar som Creo, inte att den bockade detaljen blir exakt rätt. Det beror också på materialet och bockverktyget.</p></section>
 <section class="wrap split wideimg">
-<div class="text"><h2>Stoppar fel före verkstaden</h2>
-<p>En fel ritning är värre än ingen. Därför får varje detalj en status och en rapport som börjar med problemen.</p></div>
-<figure class="paper"><img src="../assets/img/ritning-stopp-1000.webp" srcset="../assets/img/ritning-stopp-1000.webp 1000w, ../assets/img/ritning-stopp-2000.webp 2000w" sizes="(min-width:900px) 700px, 100vw" width="2000" height="1414" alt="Samma detalj stoppad, med ett skarpt hörn inringat i rött och stämpeln Not for manufacture" loading="lazy" decoding="async"><figcaption>Ett hörn saknar radie. Ingen skärfil skapas och felet ringas in.</figcaption></figure>
+<div class="text"><h2>Stoppar fel innan de når verkstaden</h2>
+<p>Varje detalj får en status och en rapport som börjar med problemen.</p></div>
+<figure class="paper"><img src="../assets/img/ritning-stopp-800.webp" srcset="../assets/img/ritning-stopp-800.webp 800w, ../assets/img/ritning-stopp-1600.webp 1600w" sizes="(min-width:900px) 700px, 100vw" width="1600" height="1441" alt="Samma detalj stoppad, med ett skarpt hörn inringat i rött och stämpeln Not for manufacture" loading="lazy" decoding="async"><figcaption>Ett hörn saknar radie. Ingen skärfil skapas och felet ringas in.</figcaption></figure>
 </section>
 <section class="wrap text"><h2>Reglerna</h2>
 <ul>
-<li>Hörn utanför bockarna med mindre radie än 0,2 mm stoppar detaljen, eftersom de inte går att skära.</li>
-<li>En tjocklek som teamet aldrig använder flaggas, tillsammans med detaljerna den sitter ihop med.</li>
+<li>Hörn utanför bockarna med mindre radie än 0,2 mm stoppar detaljen, tills någon har rättat modellen.</li>
+<li>Om en detalj har en tjocklek som teamet aldrig använder flaggas den, och även detaljerna den sitter ihop med.</li>
 <li>Höger- och vänsterdetaljer jämförs så att de är lika tjocka.</li>
-<li>”Checked by” lämnas alltid tomt. Där ska en människa skriva under.</li>
+<li>”Checked by” lämnas alltid tomt. Den som granskar ritningen skriver under själv.</li>
 </ul>
 <h2>Så är verktyget byggt</h2>
 <p>Jag bestämde vad verktyget ska göra, satte reglerna och granskade resultaten mot riktiga detaljer. Reglerna bygger på teamets egna ritningar av 41 detaljer från förra årets bil. Koden är skriven med Claude Code.</p>
-<p>Teamet kan använda det utan att installera något: ladda upp en STEP-fil på GitHub och hämta ritningarna som en zip-fil.</p>
-<p class="note">Fästet på den här sidan är en påhittad demodetalj som har körts genom verktyget. Kontaktuppgifterna i ritningshuvudet är borttagna.</p></section></article><nav class="next wrap" aria-label="Nästa projekt"><a href="../rc-flygplan/"><span>Nästa projekt</span><b>Två RC-flygplan</b></a></nav>
+<p>Teamet kan använda det utan att installera något: ladda upp en STEP‑fil på GitHub och hämta ritningarna som en zip-fil.</p>
+<p class="note">Fästet på den här sidan är en påhittad demodetalj som har körts genom verktyget. Kontaktuppgifterna i ritningshuvudet och en rubrikrad på den stoppade ritningen är borttagna.</p></section></article><nav class="next wrap" aria-label="Nästa projekt"><a href="../rc-flygplan/"><span>Nästa projekt</span><b>Två RC-flygplan</b></a></nav>
 </main>
 <footer class="foot" id="kontakt">
 <div class="wrap"><div class="hello"><div>

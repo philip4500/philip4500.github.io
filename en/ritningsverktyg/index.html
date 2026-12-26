@@ -11,9 +11,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/style.css?v=2">
-<script type="module" src="../../assets/js/unfold.js?v=2"></script>
-<noscript><style>.tunnel,.demo .panel{display:none}</style></noscript>
+<link rel="stylesheet" href="../../assets/style.css?v=3">
+<script type="module" src="../../assets/js/unfold.js?v=3"></script>
+<noscript><style>.tunnel,.demo .panel,.js,.air{display:none!important}.demo{grid-template-columns:1fr!important}.hero{min-height:0!important;grid-template-rows:auto!important}</style></noscript>
 <script data-goatcounter="https://tangerstad-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="">
@@ -40,20 +40,20 @@
 <p>This shows that the tool calculates like Creo, not that the bent part comes out exactly right. That also depends on the material and the bending tools.</p></section>
 <section class="wrap split wideimg">
 <div class="text"><h2>Catches errors before the workshop does</h2>
-<p>A wrong drawing is worse than no drawing. So every part gets a status and a report that starts with the problems.</p></div>
-<figure class="paper"><img src="../../assets/img/ritning-stopp-1000.webp" srcset="../../assets/img/ritning-stopp-1000.webp 1000w, ../../assets/img/ritning-stopp-2000.webp 2000w" sizes="(min-width:900px) 700px, 100vw" width="2000" height="1414" alt="The same part stopped, with a sharp corner circled in red and stamped Not for manufacture" loading="lazy" decoding="async"><figcaption>One corner has no radius. No cutting file is made and the fault is circled.</figcaption></figure>
+<p>Every part gets a status and a report that starts with the problems.</p></div>
+<figure class="paper"><img src="../../assets/img/ritning-stopp-800.webp" srcset="../../assets/img/ritning-stopp-800.webp 800w, ../../assets/img/ritning-stopp-1600.webp 1600w" sizes="(min-width:900px) 700px, 100vw" width="1600" height="1441" alt="The same part stopped, with a sharp corner circled in red and stamped Not for manufacture" loading="lazy" decoding="async"><figcaption>One corner has no radius. No cutting file is made and the fault is circled.</figcaption></figure>
 </section>
 <section class="wrap text"><h2>The rules</h2>
 <ul>
-<li>Corners outside the bends with a radius below 0.2 mm stop the part, because they cannot be cut.</li>
-<li>A thickness the team never uses is flagged, along with the parts it fits into.</li>
+<li>Corners outside the bends with a radius below 0.2 mm stop the part until someone has corrected the model.</li>
+<li>If a part has a thickness the team never uses, it is flagged, along with the parts it fits into.</li>
 <li>Left and right parts are compared so that they have the same thickness.</li>
-<li>“Checked by” is always left empty. A person has to sign there.</li>
+<li>“Checked by” is always left empty. Whoever checks the drawing signs it.</li>
 </ul>
 <h2>How it was built</h2>
 <p>I decided what the tool should do, set the rules and reviewed the results against real parts. The rules are based on the team’s own drawings of 41 parts from last year’s car. The code was written with Claude Code.</p>
 <p>Teammates can use it without installing anything: upload a STEP file to GitHub and download the drawings as a zip file.</p>
-<p class="note">The bracket on this page is a made-up demo part that was run through the tool. The contact details in the title block have been removed.</p></section></article><nav class="next wrap" aria-label="Next project"><a href="../rc-flygplan/"><span>Next project</span><b>Two RC aircraft</b></a></nav>
+<p class="note">The bracket on this page is a made-up demo part that was run through the tool. The contact details in the title block and a heading line on the stopped drawing have been removed.</p></section></article><nav class="next wrap" aria-label="Next project"><a href="../rc-flygplan/"><span>Next project</span><b>Two RC aircraft</b></a></nav>
 </main>
 <footer class="foot" id="kontakt">
 <div class="wrap"><div class="hello"><div>

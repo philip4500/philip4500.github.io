@@ -50,17 +50,17 @@ function init(root) {
       let qx = Math.sqrt((m + rx) / 2), qy = Math.sign(ry || 1) * Math.sqrt((m - rx) / 2);
       if (qx * zx + qy * zy < 0) { qx = -qx; qy = -qy; }
       let x = (zx + qx) / 2, y = (zy + qy) / 2;
-      const pts = [];
+      const pts = []; let near = 9;
       for (let i = 0; i < 700; i++) {
         vel(x, y); const s = v[2], p = toScreen(x, y);
         pts.push(ox + p[0] * S, oy - p[1] * S, s);
         if (p[0] > x1) break;
         const hx = x + v[0] * DT / 2, hy = y + v[1] * DT / 2; vel(hx, hy);
         x += v[0] * DT; y += v[1] * DT;
-        const dx = x + E, dy = y - k, r = Math.hypot(dx, dy);
+        const dx = x + E, dy = y - k, r = Math.hypot(dx, dy); near = Math.min(near, r / R);
         if (r < R * 1.002) { x = -E + dx / r * R * 1.002; y = k + dy / r * R * 1.002; }
       }
-      lines.push(pts);
+      pts.near = near; lines.push(pts);
     }
   }
 
@@ -73,6 +73,7 @@ function init(root) {
       // Equal time steps between points, so dashes really speed up where the air does.
       const every = 46, len = 13;
       lines.forEach((p, n) => {
+        if (p.near < 1.03) return; // hugs the wing: a bright dash there looks like a bump
         const N = p.length / 3, phase = (clock / DT + n * 17.3) % every;
         for (let h = phase; h < N + len; h += every) {
           const a = Math.max(0, Math.floor(h - len)), b = Math.min(N - 1, Math.floor(h)); if (b - a < 1) continue;
@@ -124,7 +125,7 @@ function init(root) {
     ox = wide ? a.left - r.left + Math.max(a.width * 0.52, S * 2.15) : W * 0.5; oy = a.top - r.top + a.height / 2;
     fade = wide ? a.left - r.left - 20 : a.top - r.top; dirty = true; go();
   }
-  const tell = () => { clearTimeout(say); say = setTimeout(() => { live.textContent = `${outF.textContent}, C L ${outC.textContent}`; }, 700); };
+  const tell = () => { clearTimeout(say); say = setTimeout(() => { if (visible && !document.hidden && (Math.abs(sideGoal - side) > 1e-3 || Math.abs(angGoal - ang) > 1e-2)) return tell(); live.textContent = `${outF.textContent}, C L ${outC.textContent}`; }, 700); };
   pause.hidden = calm.matches;
   pause.addEventListener('click', () => { paused = !paused; pause.classList.toggle('off', paused); pause.setAttribute('aria-label', paused ? pause.dataset.play : pause.dataset.pause); go(); });
   slider.addEventListener('input', () => { angGoal = +slider.value; text(); tell(); go(); });

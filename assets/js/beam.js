@@ -11,14 +11,17 @@ if (root) {
     const m = MAT[$('[name=mat]:checked').value], l = +L.value, t = +T.value, d = defl(m.E, l, t), kg = m.rho * l * B * t, ok = d <= LIM;
     $('[data-out=span]').textContent = `${l} mm`; $('[data-out=t]').textContent = `${f(t)} mm`;
     $('[data-out=d]').textContent = d > l / 10 ? `> ${f(l / 10, 0)} mm` : `${f(d)} mm`; // linear theory ends about here
-     $('[data-out=m]').textContent = `${f(kg * 1000, 0)} g`;
+    $('[data-out=m]').textContent = `${f(kg * 1000, 0)} g`;
     const v = $('[data-out=verdict]'); v.textContent = ok ? v.dataset.ok : v.dataset.fail; root.dataset.state = ok ? 'ok' : 'fail';
     // Same scale for span, thickness and deflection.
     const x0 = 340 - l / 2, x1 = 340 + l / 2, n = 40, up = [], dn = [], w = Math.min(d, 62), y0 = 92;
     for (let i = 0; i <= n; i++) { const u = i / n, y = y0 + w * Math.sin(Math.PI * u), x = x0 + l * u; up.push(`${x.toFixed(1)},${(y - t / 2).toFixed(1)}`); dn.unshift(`${x.toFixed(1)},${(y + t / 2).toFixed(1)}`); }
     $('[data-svg=beam]').setAttribute('points', up.concat(dn).join(' '));
     $('[data-svg=a]').setAttribute('transform', `translate(${x0} ${y0 + t / 2})`); $('[data-svg=b]').setAttribute('transform', `translate(${x1} ${y0 + t / 2})`);
-    $('[data-svg=load]').setAttribute('transform', `translate(0 ${w * .82 - t / 2})`);
+    const xs = [265, 315, 365, 415], ys = xs.map(x => w * Math.sin(Math.PI * (x - x0) / l) - t / 2), top = Math.min(...ys);
+    $('[data-svg=stem]').setAttribute('d', `M265 ${44 + top}H415` + xs.map((x, i) => `M${x} ${44 + top}V${84 + ys[i]}`).join(''));
+    $('[data-svg=head]').setAttribute('d', xs.map((x, i) => `M${x} ${91 + ys[i]}l-5-10h10z`).join(''));
+    $('[data-svg=load] text').setAttribute('y', 34 + top);
     $('[data-svg=limit]').setAttribute('d', `M${x0 + 14} ${y0 + LIM + t / 2}H${x1 - 14}`);
     $('[data-svg=lab]').setAttribute('x', x1 + 16); $('[data-svg=lab]').setAttribute('y', y0 + LIM + t / 2 + 6);
     clearTimeout(say); say = setTimeout(() => { $('[role=status]').textContent = `${$('[data-out=d]').textContent}, ${v.textContent}`; }, 700);
