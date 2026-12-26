@@ -34,5 +34,5 @@ if (root) {
   }
   const go = () => { raf ||= requestAnimationFrame(draw); };
   s.addEventListener('input', go); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', go);
-  new ResizeObserver(() => { const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); go(); }).observe(c);
+  new ResizeObserver(() => { const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); cancelAnimationFrame(raf); draw(); }).observe(c);
 }

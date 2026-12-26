@@ -10,7 +10,7 @@ function init(root) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const fmt = new Intl.NumberFormat(document.documentElement.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const E = 0.09, CAMBER = 0.11, DT = 0.045;
-  let side = 1, sideGoal = 1, ang = 0, angGoal = +slider.value, lines = [], foil = [], cl = 0;
+  let side = 1, sideGoal = 1, ang = +slider.value, angGoal = ang, lines = [], foil = [], cl = 0;
   const air = root.querySelector('.air'), pause = root.querySelector('.pause'), live = root.querySelector('[role=status]');
   const ARROW = 0.5;
   let W = 0, H = 0, S = 1, xmin = 0, xmax = 0, wide = true, fade = 0, paused = false, say = 0, ox = 0, oy = 0, clock = 0, last = 0, visible = true, raf = 0, dirty = true;
@@ -123,7 +123,8 @@ function init(root) {
     // Wing about 4 S wide; the arrow needs 1.45 S plus its head on either side.
     S = Math.min(wide ? (W - (a.left - r.left)) * 0.2 : W * 0.2, (a.height / 2 - 14) / 1.45, 165);
     ox = wide ? a.left - r.left + Math.max(a.width * 0.52, S * 2.15) : W * 0.5; oy = a.top - r.top + a.height / 2;
-    fade = wide ? a.left - r.left - 20 : a.top - r.top; dirty = true; go();
+    fade = wide ? a.left - r.left - 20 : a.top - r.top; dirty = true;
+    cancelAnimationFrame(raf); tick(performance.now()); // paint at once, never an empty canvas
   }
   const tell = () => { clearTimeout(say); say = setTimeout(() => { if (visible && !document.hidden && (Math.abs(sideGoal - side) > 1e-3 || Math.abs(angGoal - ang) > 1e-2)) return tell(); live.textContent = `${outF.textContent}, C L ${outC.textContent}`; }, 700); };
   pause.hidden = calm.matches;

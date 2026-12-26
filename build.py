@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).parent
 SITE = "https://philip4500.github.io"
 MAIL, TEL = "philip.tangerstad@gmail.com", "+46732684198"
 LINKEDIN, GITHUB = "https://www.linkedin.com/in/philip-t%C3%A4ngerstad/", "https://github.com/philip4500"
-VER = "3"
+VER = "5"
 
 class Page:
     def __init__(s, lang, path): s.lang, s.path = lang, path
