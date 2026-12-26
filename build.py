@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).parent
 SITE = "https://philip4500.github.io"
 MAIL, TEL = "philip.tangerstad@gmail.com", "+46732684198"
 LINKEDIN, GITHUB = "https://www.linkedin.com/in/philip-t%C3%A4ngerstad/", "https://github.com/philip4500"
-VER = "5"
+VER = "6"
 
 class Page:
     def __init__(s, lang, path): s.lang, s.path = lang, path
@@ -132,7 +132,7 @@ def home(p):
 <section class="wrap block" id="projekt">
 <h2>{t("Projekt","Projects")}</h2>
 <ul class="grid">
-{tile(p,"formula-student","w7",BEAM_ART,"LiU Formula Student",t("En aerodynamisk del får böjas högst 10 mm vid 200 N. Se vad min grupp ansvarar för och prova regeln på en egen platta.","An aerodynamic device may deflect no more than 10 mm under 200 N. See what my group is responsible for and try the rule on a plate of your own."))}
+{tile(p,"formula-student","w7",BEAM_ART,"LiU Formula Student",t("En aerodynamisk del får böjas högst 10 mm vid 200 N. Se vad min grupp ansvarar för och testa själv en platta mot regeln.","An aerodynamic device may deflect no more than 10 mm under 200 N. See what my group is responsible for and test a plate against the rule yourself."))}
 {tile(p,"ritningsverktyg","w5",img(p,"ritning-detalj",t("Måttsatt ritning av ett plåtfäste, gjord av verktyget","Dimensioned drawing of a sheet-metal bracket, made by the tool"),"(min-width:900px) 460px, 100vw"),t("Ritningsverktyget","The drawing tool"),t("CAD-fil in, ritning och skärfil ut. Jag satte reglerna och testade mot Creo, koden är skriven med Claude Code.","CAD file in, drawing and cutting file out. I set the rules and tested against Creo; the code was written with Claude Code."))}
 </ul>
 </section>
@@ -143,7 +143,7 @@ def home(p):
 <li><div class="when">{t("Sep 2025 – nu","Sep 2025 – present")}</div><div><h3>LiU Formula Student</h3><p class="role">Aerodynamics Mechanical Design Lead {t("sedan september 2026","since September 2026")}</p><p>{t("Ansvarar för att aeropaketets strukturer och infästningar uppfyller regelbokens krav, från Creo-modell och FEM till materialprovning. Började som konstruktör i samma team.","Responsible for making sure the aerodynamic structures and mounts meet the rules, from Creo model and FEA to material testing. Started as a design engineer in the same team.")}</p></div></li>
 <li><div class="when">{t("Jun – aug 2026","Jun – Aug 2026")}</div><div><h3>ABB, Västerås</h3><p class="role">{t("Sommarjobb","Summer job")}</p><p>{t("Tog fram CAD-modeller och tillverkningsritningar i Creo och Windchill för detaljer som saknade digitalt underlag. Konstruerade kretskort i KiCad till egna testriggar och 3D-printade prototyper för passningskontroll.","Created CAD models and manufacturing drawings in Creo and Windchill for parts that had no digital documentation. Designed circuit boards in KiCad for my own test rigs and 3D-printed prototypes for fit checks.")}</p></div></li>
 <li><div class="when">{t("Aug 2024 – jun 2029","Aug 2024 – Jun 2029")}</div><div><h3>{t("Linköpings universitet","Linköping University")}</h3><p class="role">{t("Civilingenjör, maskinteknik. Beräknad examen 2029","MSc in Mechanical Engineering. Expected graduation 2029")}</p></div></li>
-<li><div class="when">2021 – 2024</div><div><h3>Hitachigymnasiet, Västerås</h3><p class="role">{t("Produktionsteknik, inriktning teknisk design","Production technology, technical design")}</p></div></li>
+<li><div class="when">2021 – 2024</div><div><h3>Hitachigymnasiet, Västerås</h3><p class="role">{t("Produktionsteknik, inriktning teknisk design","Upper-secondary school: production technology, specialising in technical design")}</p></div></li>
 <li class="champ"><div class="when">2023</div><div><h3>{t("Svensk mästare i MiniGP","Swedish MiniGP champion")}</h3><p>{t("Jag har tävlat i roadracing-SM sedan 2021.","I have raced in the Swedish road racing championship since 2021.")}</p></div></li>
 </ol>
 </section>
@@ -156,7 +156,7 @@ def home(p):
 {tile(p,"mug-stacker","w3",img(p,"mugg",t("3D-modell av ett runt mellanlägg med hjärtformad utskärning","3D model of a round spacer with a heart-shaped cut-out"),"(min-width:900px) 560px, 100vw",vt="mugg"),"Mug Stacker",t("Ett webbverktyg som ritar ett 3D-printbart mellanlägg så att muggar går att stapla.","A web tool that designs a 3D-printable spacer so that mugs can be stacked."))}
 {tile(p,"robotben","w3",img(p,"robotben-poster",t("Robotben med tre axlar, servomotorer och länkarmar","Robot leg with three axes, servos and linkages"),"(min-width:1100px) 270px, 50vw"),t("Robotben","Robot leg"),t("Prototyp med tre axlar och en arbetsvolym på cirka 200 × 130 × 60 mm.","Three-axis prototype with a working volume of about 200 × 130 × 60 mm."))}
 {tile(p,"radiostyrd-bil","w3",img(p,"bil-fram",t("Röd målad radiostyrd bil med blixtar på sidan","Red painted radio-controlled car with lightning bolts on the side"),"(min-width:900px) 360px, 100vw",vt="bil"),t("Radiostyrd bil","Radio-controlled car"),t("Gymnasiearbete med stomme av Lego och 3D-printad växellåda och kaross.","Upper-secondary school project with a Lego frame and a 3D-printed gearbox and body."))}
-{tile(p,"salar","w3",img(p,"salar",t("Mobilvy som visar vilka datorsalar som är bokade","Phone view showing which computer rooms are booked"),"(min-width:900px) 300px, 60vw"),t("Lediga datorsalar","Available computer rooms"),t("Visar när nio datorsalar på LiU är bokade, direkt ur TimeEdit.","Shows when nine computer rooms at LiU are booked, straight from TimeEdit."),"https://philip4500.github.io/lediga-salar/",t("Öppna sidan","Open the site"))}
+{tile(p,"salar","w3",img(p,t("salar","salar-en"),t("Mobilvy som visar vilka datorsalar som är bokade","Phone view showing which computer labs are booked"),"(min-width:900px) 300px, 60vw"),t("Lediga datorsalar","Free computer labs"),t("Visar när nio datorsalar på LiU är bokade, direkt ur TimeEdit.","Shows when nine computer labs at LiU are booked, straight from TimeEdit."),"https://philip4500.github.io/lediga-salar/",t("Öppna sidan","Open the site"))}
 </ul>
 </section>
 
@@ -200,7 +200,7 @@ def formula(p):
 <section class="wrap demo" data-beam>
 <div class="dtext"><h2>{t("Kravet: 200 N, högst 10 mm","The rule: 200 N, no more than 10 mm")}</h2>
 <p>{t("Regel T 8.3.1 säger att varje aerodynamisk del ska klara 200 N på en yta av minst 225 cm² och får böjas ner högst 10 mm.<span class='js'> Prova själv på en enkel platta mellan två fästen.</span>","Rule T 8.3.1 says every aerodynamic device must withstand 200 N over at least 225 cm² and deflect no more than 10 mm.<span class='js'> Try it on a simple plate between two mounts.</span>")}</p>
-<p>{t("Med 400 mm mellan fästena klarar 3 mm aluminium inte kravet, men 3,5 mm gör det. Kolfiberplattan i exemplet är mindre styv än aluminium vid samma tjocklek, men klarar ändå kravet med 43 % lägre vikt.","With 400 mm between the mounts, 3 mm aluminium fails but 3.5 mm passes. The carbon-fibre plate in this example is less stiff than aluminium at the same thickness, yet still meets the rule at 43% lower weight.")}</p></div>
+<p>{t("Med 400 mm mellan fästena klarar 3 mm aluminium inte kravet, men 3,5 mm gör det. Vid 3,5 mm klarar även kolfiberplattan i exemplet kravet. Den böjs mer än aluminiumplattan men väger 43 % mindre.","With 400 mm between the mounts, 3 mm aluminium fails but 3.5 mm passes. At 3.5 mm the carbon-fibre plate in this example also passes. It bends more than the aluminium one but weighs 43% less.")}</p></div>
 <div class="panel">
 <svg viewBox="0 0 720 172" role="img" aria-label="{t("Plattan böjs av lasten mellan två stöd","The plate bending under load between two supports")}">
 <g class="sup"><path data-svg="a" d="M0 1l-12 22h24z"/><path data-svg="b" d="M0 1l-12 22h24z"/></g>
@@ -225,7 +225,7 @@ def drawing(p):
         t("En STEP-fil in. En måttsatt A3-ritning och en skärfil till vattenskäraren ut.","One STEP file in. A dimensioned A3 drawing and a waterjet cutting file out."),
         [(t("Min roll","My role"),t("Krav, ritningsregler, test","Requirements, drawing rules, testing")),(t("Kod","Code"),t("Python, skriven med Claude Code","Python, written with Claude Code")),(t("Används till","Used for"),t("Plåtdetaljer i Formula Student","Sheet-metal parts in Formula Student")),(t("Period","Period"),t("November 2026 – nu","November 2026 – present"))],
         f"""
-<section class="wrap full">{fig(img(p,"ritning",t("A3-ritning av ett plåtfäste med tre vyer, mått, hål, bockradie och ifyllt ritningshuvud","A3 drawing of a sheet-metal bracket with three views, dimensions, holes, bend radius and a filled-in title block"),S,True),t("Direkt ur verktyget. Vyer, mått, skala och ritningshuvud fylls i automatiskt.","Straight from the tool. Views, dimensions, scale and title block are filled in automatically."),"paper")}</section>
+<section class="wrap full">{fig(f'<a href="{p.up}assets/img/ritning-2000.webp">'+img(p,"ritning",t("A3-ritning av ett plåtfäste med tre vyer, mått, hål, bockradie och ifyllt ritningshuvud","A3 drawing of a sheet-metal bracket with three views, dimensions, holes, bend radius and a filled-in title block"),S,True)+"</a>",t("Direkt ur verktyget. Vyer, mått, skala och ritningshuvud fylls i automatiskt. Öppna ritningen för att se den i full storlek.","Straight from the tool. Views, dimensions, scale and title block are filled in automatically. Select the drawing to view it full size."),"paper")}</section>
 <section class="wrap demo" data-unfold>
 <div class="dtext"><h2>{t("Bockad detalj, platt skärfil","Bent part, flat cutting file")}</h2>
 <p>{t("Vattenskäraren skär plan plåt, så en bockad detalj måste vecklas ut först. Verktyget följer plåten yta för yta och räknar ut hur mycket material varje bock tar.","A waterjet cuts flat sheet, so a bent part has to be unfolded first. The tool walks along the sheet face by face and works out how much material each bend uses.")}</p>
@@ -257,7 +257,7 @@ def planes(p):
     t = p.t; S = "(min-width:900px) 540px, 100vw"
     return case(p, t("Två RC-flygplan","Two RC aircraft"),
         t("Det första var snyggt men svårt att bygga, och kraschade. Det andra är ritat för mer lyftkraft och bättre kontroll i låg fart.","The first looked good but was hard to build, and it crashed. The second is designed for more lift and better control at low speed."),
-        [(t("Period","Period"),"2025 – 2026"),(t("Material","Material"),t("LW-PLA, PETG, kolfiber","LW-PLA, PETG, carbon fibre")),(t("Gjorde själv","I did"),t("CAD, 3D-printning, elektronik, montering","CAD, 3D printing, electronics, assembly"))],
+        [(t("Period","Period"),"2025 – 2026"),(t("Material","Material"),t("LW-PLA, PETG, kolfiber","LW-PLA, PETG, carbon fibre")),(t("Mitt arbete","My work"),t("CAD, 3D-printning, elektronik, montering","CAD, 3D printing, electronics, assembly"))],
         f"""
 <section class="wrap full">{fig(img(p,"sd1",t("Det andra flygplanet ovanifrån med radiosändare","The second aircraft from above with its transmitter"),"(min-width:1100px) 1080px, 100vw",True,vt="sd1"),t("Det andra flygplanet, färdigbyggt.","The second aircraft, fully built."))}</section>
 <section class="wrap text"><h2>{t("Plan 1: inspirerat av Viggen","Aircraft 1: inspired by the Viggen")}</h2>
@@ -268,7 +268,7 @@ def planes(p):
 </section>
 <section class="wrap split"><div class="text"><h2>{t("Kraschen","The crash")}</h2>
 <p>{t("Planet hade bara två roder, styrda av servon i vingarna via stötstänger. Det gjorde planet både svårare att bygga och mindre pålitligt. Vid testflygningen kraschade det kort efter start.","The aircraft had only two control surfaces, driven by servos in the wings through pushrods. That made it both harder to build and less reliable. On the test flight it crashed shortly after take-off.")}</p></div>
-{fig(img(p,"viggen-krasch",t("Det havererade planet i en bagagelucka","The crashed aircraft in the boot of a car"),"(min-width:900px) 440px, 100vw"),t("Efter testflygningen.","After the test flight."))}
+{fig(img(p,"viggen-krasch",t("Det havererade planet i en bagagelucka","The crashed aircraft in the boot of a car"),"(min-width:900px) 440px, 100vw"),t("Efter testflygningen.","After the test flight."),"tall")}
 </section>
 <section class="wrap split"><div class="text"><h2>{t("Plan 2: det jag ändrade","Aircraft 2: what I changed")}</h2>
 <ul><li>{t("Stor, rak vinge: mer lyftkraft och bättre kontroll i låg fart.","A large, straight wing: more lift and better control at low speed.")}</li><li>{t("Propeller och traditionell flygkropp i stället för fläkt i ett deltaskrov.","A propeller and conventional fuselage instead of a ducted fan in a delta airframe.")}</li><li>{t("Kolfiberstav längs vingen som förstärkning.","A carbon-fibre rod along the wing as reinforcement.")}</li><li>{t("PETG i roder och delar som ska tåla värme och last, LW-PLA i resten för låg vikt.","PETG for control surfaces and parts that must take heat and load, LW-PLA elsewhere to save weight.")}</li></ul></div>
@@ -298,12 +298,12 @@ def mug(p):
         [(t("Period","Period"),"December 2026"),(t("Format","Formats"),"STL, 3MF, STEP, DXF, SVG"),(t("Teknik","Built with"),t("JavaScript, skriven med Claude Code","JavaScript, written with Claude Code")),(t("Licens","Licence"),t("MIT, öppen källkod","MIT, open source"))],
         f"""
 <section class="wrap full"><p class="acts"><a class="btn solid" href="https://philip4500.github.io/mug-stacker/">{t("Öppna verktyget","Open the tool")}</a><a class="btn" href="https://github.com/philip4500/mug-stacker">{t("Se koden på GitHub","View the code on GitHub")}</a></p>
-{fig(img(p,"mugg-ui",t("Verktygets gränssnitt med 3D-vy och inställningar","The tool’s interface with 3D view and settings"),"(min-width:1100px) 1080px, 100vw",True,vt="mugg"))}</section>
+{fig(img(p,t("mugg-ui","mugg-ui-en"),t("Verktygets gränssnitt med 3D-vy och inställningar","The tool’s interface with 3D view and settings"),"(min-width:1100px) 1080px, 100vw",True,vt="mugg"))}</section>
 <section class="wrap split"><div class="text"><h2>{t("Två mått räcker","Two measurements are enough")}</h2>
 <p>{t("Mät muggens öppning och fot. Mellanlägget ritas om direkt och visas mellan två muggar innan något skrivs ut.","Measure the opening and the foot of the mug. The spacer updates instantly and is shown between two mugs before anything is printed.")}</p>
 <ul><li>{t("Färdiga mönster eller egen DXF eller SVG.","Ready-made patterns, or your own DXF or SVG.")}</li><li>{t("Lösa bitar i mönstret binds ihop med bryggor.","Loose pieces in the pattern are joined by bridges.")}</li><li>{t("Varnar för detaljer som är för tunna att skriva ut.","Warns about features too thin to print.")}</li><li>{t("Med en liten provring kan du testa passformen först.","A small test ring lets you check the fit first.")}</li></ul></div>
 {fig(img(p,"mugg-staplad",t("Två genomskinliga muggar staplade med mellanlägget emellan","Two see-through mugs stacked with the spacer in between"),S))}</section>
-<section class="wrap text"><p>{t("Allt körs i webbläsaren, så uppladdade filer lämnar aldrig datorn. Koden är skriven med Claude Code; idé och krav är mina.","Everything runs in the browser, so uploaded files never leave your computer. The code was written with Claude Code; the idea and requirements are mine.")}</p></section>""", nxt=("robotben", t("Robotben","Robot leg")))
+<section class="wrap text"><h2>{t("Körs i webbläsaren","Runs in your browser")}</h2><p>{t("Uppladdade filer lämnar aldrig datorn. Koden är skriven med Claude Code; idé och krav är mina.","Uploaded files never leave your computer. The code was written with Claude Code; the idea and requirements are mine.")}</p></section>""", nxt=("robotben", t("Robotben","Robot leg")))
 
 def robot(p):
     t = p.t
@@ -337,13 +337,13 @@ def cv(p):
     pdf = f"philip-tangerstad-cv-{p.lang}.pdf"
     body = f"""<article class="cv wrap">
 <p class="acts noprint"><a class="btn solid" href="{p.up}assets/{pdf}" download>{t("Ladda ner som PDF","Download as PDF")}</a></p>
-<header><h1>Philip Tängerstad</h1><p>{t("Civilingenjörsstudent i maskinteknik, årskurs 3, Linköping","Third-year student, five-year MSc in Mechanical Engineering, Linköping, Sweden")}</p>
+<header><h1>Philip Tängerstad</h1><p>{t("Civilingenjörsstudent i maskinteknik, årskurs 3, Linköping","Third-year Mechanical Engineering student (five-year MSc), Linköping, Sweden")}</p>
 <p class="ct"><a href="mailto:{MAIL}">{MAIL}</a> <a href="tel:{TEL}">{t("073-268 41 98","+46 73 268 41 98")}</a> <a href="{LINKEDIN}"><span class="scr">LinkedIn</span><span class="prt">linkedin.com/in/philip-tängerstad</span></a> <a href="{SITE}/{t("","en/")}">philip4500.github.io</a></p></header>
 <section><h2>{t("Erfarenhet","Experience")}</h2>
 {row("LiU Formula Student", t("Sep 2025 – nu","Sep 2025 – present"), "Aerodynamics Mechanical Design Lead, Linköping", li(
- t("Leder sedan september 2026 fem ingenjörsstudenter och ansvarar för aeropaketets bärande strukturer och infästningar.","Lead five engineering students (since September 2026) and am responsible for the structure and mounting of the aerodynamics package."),
+ t("Leder sedan september 2026 fem ingenjörsstudenter och ansvarar för aeropaketets bärande strukturer och infästningar.","Have led five engineering students since September 2026, with responsibility for the structure and mounting of the aerodynamics package."),
  t("Konstruerar lätta strukturer och infästningar i kolfiber och aluminium i PTC Creo.","Design light structures and mounts in carbon fibre and aluminium in PTC Creo."),
- t("Ansvarar för dimensionering med FEM mot regelbokens krav på nedböjning, och för att modellerna valideras med materialprovning.","Responsible for making sure parts are sized with FEA to meet the deflection limits in the rules, and that the models are validated by material testing."),
+ t("Ansvarar för dimensionering med FEM mot regelbokens krav på nedböjning, och för att modellerna valideras med materialprovning.","Responsible for sizing parts with FEA to meet the deflection limits in the rules, and for validating the models through material testing."),
  t("Tog fram ett verktyg (Python, kodat med Claude Code) som gör ritningar och skärfiler från CAD-filer.","Created a tool (Python, coded with Claude Code) that makes drawings and cutting files from CAD files."),
  t("Började som Mechanical Design Engineer i aeroteamet i september 2025.","Started as Mechanical Design Engineer in the aero team in September 2025.")))}
 {row("ABB", t("Jun – aug 2026","Jun – Aug 2026"), t("Sommarjobb, Västerås","Summer job, Västerås"), li(
@@ -353,7 +353,7 @@ def cv(p):
 </section>
 <section><h2>{t("Utbildning","Education")}</h2>
 {row(t("Linköpings universitet","Linköping University"), t("Aug 2024 – jun 2029 (beräknad)","Aug 2024 – Jun 2029 (expected)"), t("Civilingenjör, maskinteknik","MSc in Mechanical Engineering"))}
-{row("Hitachigymnasiet, Västerås", "2021 – 2024", t("Produktionsteknik, inriktning teknisk design","Production technology, technical design"))}</section>
+{row("Hitachigymnasiet, Västerås", "2021 – 2024", t("Produktionsteknik, inriktning teknisk design","Upper-secondary school: production technology, specialising in technical design"))}</section>
 <section><h2>{t("Projekt","Projects")}</h2>
 {row(t("RC-flygplan","RC aircraft"), "2025 – 2026", t("Två egna flygplan, ritade i CAD och 3D-printade. Det första kraschade vid testflygningen. Det andra fick större vinge, kolfiberstav och roder i PETG.","Two aircraft designed in CAD and 3D-printed. The first crashed on its test flight. The second got a larger wing, a carbon-fibre rod and PETG control surfaces."))}
 {row(t("Simracingratt","Sim racing wheel"), t("Jun 2025","Jun 2025"), t("Konstruerad i Fusion och byggd med Arduino, 12 knappar och 2 potentiometrar.","Designed in Fusion and built with an Arduino, 12 buttons and 2 potentiometers."))}
@@ -366,7 +366,7 @@ def cv(p):
 <section><h2>{t("Meriter","Achievements")}</h2>
 {row(t("Svensk mästare, MiniGP","Swedish champion, MiniGP"), "2023", "")}
 {row(t("Tävlingsförare, roadracing-SM","Competitor, Swedish road racing championship"), t("2021 – nu","2021 – present"), "")}
-{row(t("3:e bästa UF-företag i Västmanland","3rd best Junior Achievement (UF) student company in Västmanland"), "2023", t("Crizpy Chipz UF, inköpschef","Crizpy Chipz UF, purchasing manager"))}</section>
+{row(t("3:e bästa UF-företag i Västmanland","Third-best Junior Achievement (UF) student company in Västmanland"), "2023", t("Crizpy Chipz UF, inköpschef","Crizpy Chipz UF, purchasing manager"))}</section>
 </article>"""
     return shell(p, "CV – Philip Tängerstad", t("CV för Philip Tängerstad, civilingenjörsstudent i maskinteknik vid Linköpings universitet.","CV of Philip Tängerstad, mechanical engineering student at Linköping University."), body, cls="cvpage")
 
