@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ritningsverktyget – Philip Tängerstad</title>
+<meta name="description" content="En STEP-fil in. En måttsatt A3-ritning och en skärfil till vattenskäraren ut.">
+<link rel="canonical" href="https://philip4500.github.io/ritningsverktyg/">
+<link rel="alternate" hreflang="sv" href="https://philip4500.github.io/ritningsverktyg/"><link rel="alternate" hreflang="en" href="https://philip4500.github.io/en/ritningsverktyg/"><link rel="alternate" hreflang="x-default" href="https://philip4500.github.io/ritningsverktyg/">
+<meta property="og:title" content="Ritningsverktyget – Philip Tängerstad"><meta property="og:description" content="En STEP-fil in. En måttsatt A3-ritning och en skärfil till vattenskäraren ut."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/ritningsverktyg/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=1">
+<script type="module" src="../assets/js/unfold.js?v=1"></script>
+<script data-goatcounter="https://tangerstad-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Till innehållet</a>
+<header class="bar"><nav aria-label="Huvudmeny">
+<a class="me" href="../">Philip Tängerstad</a>
+<a href="../#projekt">Projekt</a>
+<a class="wide" href="../#erfarenhet">Erfarenhet</a>
+<a href="../cv/">CV</a>
+<a class="wide" href="../#kontakt">Kontakt</a>
+<a class="lang" href="../en/ritningsverktyg/" hreflang="en" lang="en" aria-label="English version">EN</a>
+</nav></header>
+<main id="main">
+<article class="case"><header class="wrap"><h1>Ritningsverktyget</h1><p class="big">En STEP-fil in. En måttsatt A3-ritning och en skärfil till vattenskäraren ut.</p><dl class="facts"><div><dt>Min roll</dt><dd>Krav, ritningsregler, test</dd></div><div><dt>Används till</dt><dd>Plåtdetaljer i Formula Student</dd></div><div><dt>Period</dt><dd>November 2026 – nu</dd></div><div><dt>Teknik</dt><dd>Python, OpenCascade</dd></div></dl></header>
+<section class="wrap demo" data-unfold>
+<div class="dtext"><h2>Bockad detalj, platt skärfil</h2>
+<p>Vattenskäraren skär plan plåt, så en bockad detalj måste vecklas ut först. Verktyget följer plåten yta för yta och räknar ut hur mycket material varje bock tar.</p>
+<p>För det här fästet: 70 + 4,44 + 45 = 119,44 mm.</p></div>
+<div class="panel"><canvas role="img" aria-label="Plåtfäste som viks ut"></canvas>
+<label class="sl"><span>Bockningsvinkel <output>70°</output></span><input type="range" min="0" max="70" step="1" value="70"></label></div></section>
+<section class="wrap pair">
+<figure class="paper"><img src="../assets/img/ritning-800.webp" srcset="../assets/img/ritning-800.webp 800w, ../assets/img/ritning-1596.webp 1596w" sizes="(min-width:900px) 540px, 100vw" width="1596" height="1878" alt="Automatiskt gjord ritning med två vyer, mått, hål och bockradie" loading="lazy" decoding="async"><figcaption>Godkänd. Vyer, mått och skala väljs automatiskt.</figcaption></figure>
+<figure class="paper"><img src="../assets/img/ritning-stopp-800.webp" srcset="../assets/img/ritning-stopp-800.webp 800w, ../assets/img/ritning-stopp-1596.webp 1596w" sizes="(min-width:900px) 540px, 100vw" width="1596" height="953" alt="Samma detalj stoppad, med ett skarpt hörn inringat i rött" loading="lazy" decoding="async"><figcaption>Stoppad. Ett hörn saknar radie, så ingen skärfil skapas och felet ringas in.</figcaption></figure>
+</section>
+<section class="wrap text"><h2>Den säger ifrån</h2>
+<p>En fel ritning är värre än ingen. Därför får varje detalj en status och en rapport som börjar med problemen.</p>
+<ul>
+<li>Hörn med mindre radie än 0,2 mm stoppas, för de går inte att skära.</li>
+<li>Ovanliga tjocklekar flaggas, tillsammans med detaljerna de sitter ihop med.</li>
+<li>Höger- och vänsterdetaljer jämförs så att de är lika tjocka.</li>
+<li>”Kontrollerad av” lämnas alltid tomt. Det ska en människa skriva under.</li>
+</ul>
+<h2>Hur jag vet att den räknar rätt</h2>
+<p>Utfällningen är jämförd med Creo på tre detaljer från förra årets bil. Skillnaden var högst 0,001 mm. Ritningsreglerna bygger på 41 ritningar som teamet redan hade skickat till verkstad.</p>
+<h2>Hur den är byggd</h2>
+<p>Jag bestämde vad verktyget ska göra, satte reglerna och granskade resultaten mot riktiga detaljer. Koden är skriven med Claude Code. Teamet kan använda det utan att installera något: ladda upp en STEP-fil på GitHub och hämta ritningarna som en zip-fil.</p>
+<p class="note">Fästet på den här sidan är en påhittad demodetalj som har körts genom verktyget.</p></section></article><nav class="next wrap" aria-label="Nästa projekt"><a href="../rc-flygplan/"><span>Nästa projekt</span><b>Två RC-flygplan</b></a></nav>
+</main>
+<footer class="foot" id="kontakt">
+<div class="wrap"><div class="hello"><div>
+<h2>Hör av dig</h2>
+<p>Mejl går snabbast. Jag berättar gärna mer om projekten.</p>
+<ul class="ways">
+<li><a class="btn solid" href="mailto:philip.tangerstad@gmail.com">philip.tangerstad@gmail.com</a></li>
+<li><a class="btn" href="tel:+46732684198">073-268 41 98</a></li>
+<li><a class="btn" href="https://www.linkedin.com/in/philip-t%C3%A4ngerstad/">LinkedIn</a></li>
+<li><a class="btn" href="https://github.com/philip4500">GitHub</a></li>
+</ul></div><img src="../assets/img/philip.webp" width="468" height="468" loading="lazy" alt="Porträtt av Philip"></div>
+<p class="fine">Sajten är byggd med hjälp av Claude Code. Anonym besöksstatistik utan kakor.</p>
+</div></footer>
+</body></html>

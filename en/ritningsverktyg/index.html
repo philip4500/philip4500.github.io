@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The drawing tool – Philip Tängerstad</title>
+<meta name="description" content="One STEP file in. A dimensioned A3 drawing and a waterjet cutting file out.">
+<link rel="canonical" href="https://philip4500.github.io/en/ritningsverktyg/">
+<link rel="alternate" hreflang="sv" href="https://philip4500.github.io/ritningsverktyg/"><link rel="alternate" hreflang="en" href="https://philip4500.github.io/en/ritningsverktyg/"><link rel="alternate" hreflang="x-default" href="https://philip4500.github.io/ritningsverktyg/">
+<meta property="og:title" content="The drawing tool – Philip Tängerstad"><meta property="og:description" content="One STEP file in. A dimensioned A3 drawing and a waterjet cutting file out."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/en/ritningsverktyg/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css?v=1">
+<script type="module" src="../../assets/js/unfold.js?v=1"></script>
+<script data-goatcounter="https://tangerstad-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><nav aria-label="Main">
+<a class="me" href="../">Philip Tängerstad</a>
+<a href="../#projekt">Projects</a>
+<a class="wide" href="../#erfarenhet">Experience</a>
+<a href="../cv/">CV</a>
+<a class="wide" href="../#kontakt">Contact</a>
+<a class="lang" href="../../ritningsverktyg/" hreflang="sv" lang="sv" aria-label="Svensk version">SV</a>
+</nav></header>
+<main id="main">
+<article class="case"><header class="wrap"><h1>The drawing tool</h1><p class="big">One STEP file in. A dimensioned A3 drawing and a waterjet cutting file out.</p><dl class="facts"><div><dt>My role</dt><dd>Requirements, drawing rules, testing</dd></div><div><dt>Used for</dt><dd>Sheet-metal parts in Formula Student</dd></div><div><dt>Period</dt><dd>November 2026 – now</dd></div><div><dt>Built with</dt><dd>Python, OpenCascade</dd></div></dl></header>
+<section class="wrap demo" data-unfold>
+<div class="dtext"><h2>Bent part, flat cutting file</h2>
+<p>A waterjet cuts flat sheet, so a bent part has to be unfolded first. The tool walks along the sheet face by face and works out how much material each bend uses.</p>
+<p>For this bracket: 70 + 4.44 + 45 = 119.44 mm.</p></div>
+<div class="panel"><canvas role="img" aria-label="Sheet-metal bracket unfolding"></canvas>
+<label class="sl"><span>Bend angle <output>70°</output></span><input type="range" min="0" max="70" step="1" value="70"></label></div></section>
+<section class="wrap pair">
+<figure class="paper"><img src="../../assets/img/ritning-800.webp" srcset="../../assets/img/ritning-800.webp 800w, ../../assets/img/ritning-1596.webp 1596w" sizes="(min-width:900px) 540px, 100vw" width="1596" height="1878" alt="Automatically made drawing with two views, dimensions, holes and bend radius" loading="lazy" decoding="async"><figcaption>Approved. Views, dimensions and scale are chosen automatically.</figcaption></figure>
+<figure class="paper"><img src="../../assets/img/ritning-stopp-800.webp" srcset="../../assets/img/ritning-stopp-800.webp 800w, ../../assets/img/ritning-stopp-1596.webp 1596w" sizes="(min-width:900px) 540px, 100vw" width="1596" height="953" alt="The same part stopped, with a sharp corner circled in red" loading="lazy" decoding="async"><figcaption>Stopped. One corner has no radius, so no cutting file is made and the fault is circled.</figcaption></figure>
+</section>
+<section class="wrap text"><h2>It speaks up</h2>
+<p>A wrong drawing is worse than none. So every part gets a status and a report that starts with the problems.</p>
+<ul>
+<li>Corners with a radius below 0.2 mm are stopped, because they cannot be cut.</li>
+<li>Unusual thicknesses are flagged, along with the parts they fit into.</li>
+<li>Left and right parts are compared so that they have the same thickness.</li>
+<li>“Checked by” is always left empty. A person has to sign that.</li>
+</ul>
+<h2>How I know it calculates correctly</h2>
+<p>The unfolding was compared with Creo on three parts from last year’s car. The difference was 0.001 mm at most. The drawing rules are based on 41 drawings the team had already sent to the workshop.</p>
+<h2>How it was built</h2>
+<p>I decided what the tool should do, set the rules and reviewed the results against real parts. The code was written with Claude Code. Teammates can use it without installing anything: upload a STEP file to GitHub and download the drawings as a zip file.</p>
+<p class="note">The bracket on this page is a made-up demo part that was run through the tool.</p></section></article><nav class="next wrap" aria-label="Next project"><a href="../rc-flygplan/"><span>Next project</span><b>Two RC aircraft</b></a></nav>
+</main>
+<footer class="foot" id="kontakt">
+<div class="wrap"><div class="hello"><div>
+<h2>Get in touch</h2>
+<p>Email is the quickest way. I am happy to tell you more about the projects.</p>
+<ul class="ways">
+<li><a class="btn solid" href="mailto:philip.tangerstad@gmail.com">philip.tangerstad@gmail.com</a></li>
+<li><a class="btn" href="tel:+46732684198">073-268 41 98</a></li>
+<li><a class="btn" href="https://www.linkedin.com/in/philip-t%C3%A4ngerstad/">LinkedIn</a></li>
+<li><a class="btn" href="https://github.com/philip4500">GitHub</a></li>
+</ul></div><img src="../../assets/img/philip.webp" width="468" height="468" loading="lazy" alt="Portrait of Philip"></div>
+<p class="fine">This site was built with help from Claude Code. Anonymous visitor counts, no cookies.</p>
+</div></footer>
+</body></html>
