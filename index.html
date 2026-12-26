@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Philip Tängerstad, maskinteknik och konstruktion</title>
-<meta name="description" content="Civilingenjörsstudent i maskinteknik vid LiU. Leder mekanisk design av aerodynamiken i LiU Formula Student. CAD, FEM, 3D-printning och egna verktyg.">
+<title>Philip Tängerstad, civilingenjörsstudent i maskinteknik</title>
+<meta name="description" content="Civilingenjörsstudent i maskinteknik vid LiU. Leder den mekaniska konstruktionen av aeropaketet i LiU Formula Student. CAD, FEM, 3D‑printning och egna verktyg.">
 <link rel="canonical" href="https://philip4500.github.io/">
 <link rel="alternate" hreflang="sv" href="https://philip4500.github.io/"><link rel="alternate" hreflang="en" href="https://philip4500.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://philip4500.github.io/">
-<meta property="og:title" content="Philip Tängerstad, maskinteknik och konstruktion"><meta property="og:description" content="Civilingenjörsstudent i maskinteknik vid LiU. Leder mekanisk design av aerodynamiken i LiU Formula Student. CAD, FEM, 3D-printning och egna verktyg."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og.png">
+<meta property="og:title" content="Philip Tängerstad, civilingenjörsstudent i maskinteknik"><meta property="og:description" content="Civilingenjörsstudent i maskinteknik vid LiU. Leder den mekaniska konstruktionen av aeropaketet i LiU Formula Student. CAD, FEM, 3D‑printning och egna verktyg."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./assets/style.css?v=1">
-<script type="module" src="./assets/js/flow.js?v=1"></script><script type="module" src="./assets/js/video.js?v=1"></script>
+<link rel="stylesheet" href="./assets/style.css?v=2">
+<script type="module" src="./assets/js/flow.js?v=2"></script>
+<noscript><style>.tunnel,.demo .panel{display:none}</style></noscript>
 <script data-goatcounter="https://tangerstad-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="start">
 <a class="skip" href="#main">Till innehållet</a>
 <header class="bar"><nav aria-label="Huvudmeny">
-<a class="me" href="./">Philip Tängerstad</a>
+<a class="me" href="./">Philip&nbsp;<span>Tängerstad</span></a>
 <a href="./#projekt">Projekt</a>
 <a class="wide" href="./#erfarenhet">Erfarenhet</a>
 <a href="./cv/">CV</a>
-<a class="wide" href="./#kontakt">Kontakt</a>
+<a href="./#kontakt">Kontakt</a>
 <a class="lang" href="./en/" hreflang="en" lang="en" aria-label="English version">EN</a>
 </nav></header>
 <main id="main">
@@ -31,15 +32,18 @@
 <canvas aria-hidden="true"></canvas>
 <div class="lead">
 <h1>Philip Tängerstad</h1>
-<p class="big">Jag konstruerar saker som ska hålla: vingar till en racerbil, flygplan jag skriver ut själv och verktyg som gör ritningarna åt mig.</p>
-<p>Tredje året på civilingenjör i maskinteknik, Linköpings universitet. Leder den mekaniska designen av aerodynamiken i LiU Formula Student.</p>
+<p class="big">Jag konstruerar mekanik som ska gå att tillverka: strukturen som bär vingarna på en racerbil, ritningar på ABB och flygplan jag 3D‑printar själv.</p>
+<p>Jag läser tredje året på civilingenjör i maskinteknik vid Linköpings universitet, med examen 2029. I LiU Formula Student leder jag den mekaniska konstruktionen av aeropaketet.</p>
 <p class="acts"><a class="btn solid" href="#projekt">Se projekten</a><a class="btn" href="cv/">Läs CV</a></p>
 </div>
+<div class="air" aria-hidden="true"></div>
 <div class="tunnel" role="group" aria-label="Interaktiv vingprofil">
-<div class="seg"><label><input type="radio" name="mode" value="1" checked><span>Flygplan</span></label><label><input type="radio" name="mode" value="-1"><span>Racerbil</span></label></div>
+<fieldset class="seg"><legend class="vh">Vinge på</legend><label><input type="radio" name="mode" value="1" checked><span>Flygplan</span></label><label><input type="radio" name="mode" value="-1"><span>Racerbil</span></label></fieldset>
+<button type="button" class="pause" data-pause="Pausa luftflödet" data-play="Starta luftflödet" aria-label="Pausa luftflödet"><i></i></button>
 <label class="ang"><span>Anfallsvinkel <b data-out="angle">6°</b></span><input type="range" min="0" max="12" step="1" value="6"></label>
-<p class="read"><span data-out="force" data-up="Lyftkraft" data-down="Marktryck">Lyftkraft</span> <b>C<sub>L</sub> <span data-out="cl"></span></b></p>
-<p class="fine">Samma vinge, uppochner. Ideal strömning runt en Joukowski-profil, utan friktion och överstegring.</p>
+<p class="read"><span data-out="force" data-up="Lyftkraft" data-down="Marktryck">Lyftkraft</span> <b>C<sub>L</sub> <span data-out="cl">1,39</span></b></p>
+<p class="fine">Racerbilens vinge är samma profil, uppochner. Ideal strömning, utan friktion, överstegring och markeffekt.</p>
+<p class="vh" role="status"></p>
 </div>
 </section>
 
@@ -52,41 +56,43 @@
 <g class="sup"><path d="M70 158l-20 34h40zM550 158l-20 34h40z"/></g>
 <g class="ld"><path d="M235 40V158M285 40V168M335 40V168M385 40V158"/><path d="M235 40H385"/></g>
 <g class="hd"><path d="M235 172l-8-17h16zM285 182l-8-17h16zM335 182l-8-17h16zM385 172l-8-17h16z"/></g>
-<text x="310" y="26" text-anchor="middle">200 N</text>
-<g class="dm"><path d="M310 150V206M296 150h28M296 206h28"/></g><text x="310" y="246" text-anchor="middle">≤ 10 mm</text>
-</svg></div><div class="txt"><h3>LiU Formula Student</h3><p>Jag leder fem studenter som konstruerar strukturen och infästningarna för bilens aerodynamik.</p><span class="more">Läs om projektet</span></div></a></li>
-<li class="tile w5 ritningsverktyg"><a href="./ritningsverktyg/"><div class="media"><img src="./assets/img/ritning-stopp-800.webp" srcset="./assets/img/ritning-stopp-800.webp 800w, ./assets/img/ritning-stopp-1596.webp 1596w" sizes="(min-width:900px) 460px, 100vw" width="1596" height="953" alt="Ritning av ett plåtfäste där verktyget har ringat in ett skarpt hörn i rött" loading="lazy" decoding="async"></div><div class="txt"><h3>Ritningsverktyget</h3><p>CAD-fil in, färdig ritning och skärfil ut. Stoppar detaljer som verkstaden inte kan skära.</p><span class="more">Läs om projektet</span></div></a></li>
-<li class="tile w12 rc-flygplan"><a href="./rc-flygplan/"><div class="media"><img src="./assets/img/sd1-800.webp" srcset="./assets/img/sd1-800.webp 800w, ./assets/img/sd1-1242.webp 1242w" sizes="(min-width:900px) 700px, 100vw" width="1242" height="951" alt="Vitt och svart RC-flygplan ovanifrån med radiosändare bredvid" loading="lazy" decoding="async" style="view-transition-name:sd1"></div><div class="txt"><h3>Två RC-flygplan</h3><p>Det första kraschade strax efter start. Det andra byggdes på vad jag lärde mig: större vinge, mer traditionell flygkropp och en balk av kolfiber.</p><span class="more">Läs om projektet</span></div></a></li>
-<li class="tile w6 simracing-ratt"><a href="./simracing-ratt/"><div class="media"><img src="./assets/img/ratt-fram-800.webp" srcset="./assets/img/ratt-fram-800.webp 800w, ./assets/img/ratt-fram-1600.webp 1600w" sizes="(min-width:900px) 560px, 100vw" width="1600" height="1132" alt="Svart egenbyggd simracingratt med färgade knappar" loading="lazy" decoding="async" style="view-transition-name:ratt"></div><div class="txt"><h3>Simracingratt</h3><p>Från tom skiss i Fusion till färdig ratt, med egen elektronik: 12 knappar, 2 potentiometrar och en Arduino.</p><span class="more">Läs om projektet</span></div></a></li>
-<li class="tile w6 mug-stacker"><a href="./mug-stacker/"><div class="media"><img src="./assets/img/mugg-800.webp" srcset="./assets/img/mugg-800.webp 800w, ./assets/img/mugg-1600.webp 1600w" sizes="(min-width:900px) 560px, 100vw" width="1600" height="1401" alt="3D-modell av ett runt mellanlägg med hjärtformad utskärning" loading="lazy" decoding="async" style="view-transition-name:mugg"></div><div class="txt"><h3>Mug Stacker</h3><p>Ett webbverktyg som ritar ett 3D-utskrivbart mellanlägg efter dina muggar och exporterar STL, 3MF och STEP.</p><span class="more">Läs om projektet</span></div></a></li>
-<li class="tile w4 robotben"><a href="./robotben/"><div class="media"><div class="clip"><video muted loop playsinline preload="none" width="720" height="960" poster="./assets/img/robotben-poster-720.webp" aria-label="Robotbenet rör foten fram och tillbaka"><source src="./assets/video/robotben.mp4" type="video/mp4"></video><button type="button" hidden tabindex="-1" data-play="Spela klippet" data-pause="Pausa klippet"><i></i></button></div></div><div class="txt"><h3>Robotben</h3><p>Prototyp med tre axlar och en arbetsvolym på cirka 200 × 130 × 60 mm.</p><span class="more">Läs om projektet</span></div></a></li>
-<li class="tile w4 radiostyrd-bil"><a href="./radiostyrd-bil/"><div class="media"><img src="./assets/img/bil-fram-800.webp" srcset="./assets/img/bil-fram-800.webp 800w, ./assets/img/bil-fram-1600.webp 1600w" sizes="(min-width:900px) 360px, 100vw" width="1600" height="868" alt="Röd målad radiostyrd bil med blixtar på sidan" loading="lazy" decoding="async" style="view-transition-name:bil"></div><div class="txt"><h3>Radiostyrd bil</h3><p>Gymnasiearbete med stomme av Lego, 3D-utskriven växellåda och egen kaross.</p><span class="more">Läs om projektet</span></div></a></li>
-<li class="tile w4 salar"><a href="https://philip4500.github.io/lediga-salar/"><div class="media"><img src="./assets/img/salar-780.webp" srcset="./assets/img/salar-780.webp 780w" sizes="(min-width:900px) 300px, 60vw" width="780" height="1560" alt="Mobilvy som visar vilka datorsalar som är bokade" loading="lazy" decoding="async"></div><div class="txt"><h3>Lediga datorsalar</h3><p>Visar vilka av LiU:s datorsalar som är lediga just nu, direkt ur TimeEdit.</p><span class="more">Öppna sidan</span></div></a></li>
+<text x="310" y="26" text-anchor="middle">200 N</text>
+<g class="dm"><path d="M310 150V206M296 150h28M296 206h28"/></g><text x="310" y="246" text-anchor="middle">≤ 10 mm</text>
+</svg></div><div class="txt"><h3>LiU Formula Student</h3><p>Jag leder fem studenter som konstruerar det som bär upp vingarna och fäster dem i bilen.</p><span class="more">Läs om projektet</span></div></a></li>
+<li class="tile w5 ritningsverktyg"><a href="./ritningsverktyg/"><div class="media"><img src="./assets/img/ritning-detalj-800.webp" srcset="./assets/img/ritning-detalj-800.webp 800w" sizes="(min-width:900px) 460px, 100vw" width="800" height="517" alt="Ritning av ett plåtfäste där verktyget har ringat in ett skarpt hörn i rött" loading="lazy" decoding="async"></div><div class="txt"><h3>Ritningsverktyget</h3><p>CAD-fil in, ritning och skärfil ut. Jag satte reglerna och testade mot Creo, koden är skriven med Claude Code.</p><span class="more">Läs om projektet</span></div></a></li>
+<li class="tile w12 rc-flygplan"><a href="./rc-flygplan/"><div class="media"><img src="./assets/img/sd1-800.webp" srcset="./assets/img/sd1-800.webp 800w, ./assets/img/sd1-1242.webp 1242w" sizes="(min-width:900px) 700px, 100vw" width="1242" height="951" alt="Vitt och svart RC-flygplan ovanifrån med radiosändare bredvid" loading="lazy" decoding="async" style="view-transition-name:sd1"></div><div class="txt"><h3>Två RC-flygplan</h3><p>Det första kraschade strax efter start. Det andra byggdes på vad jag lärde mig: större vinge, mer traditionell flygkropp och förstärkning av kolfiber.</p><span class="more">Läs om projektet</span></div></a></li>
+<li class="tile w12 flip simracing-ratt"><a href="./simracing-ratt/"><div class="media"><img src="./assets/img/ratt-fram-800.webp" srcset="./assets/img/ratt-fram-800.webp 800w, ./assets/img/ratt-fram-1600.webp 1600w" sizes="(min-width:900px) 560px, 100vw" width="1600" height="1132" alt="Svart egenbyggd simracingratt med färgade knappar" loading="lazy" decoding="async" style="view-transition-name:ratt"></div><div class="txt"><h3>Simracingratt</h3><p>Från första skiss i Fusion till färdig ratt, med egen elektronik: 12 knappar, 2 potentiometrar och en Arduino.</p><span class="more">Läs om projektet</span></div></a></li>
 </ul>
 </section>
 
 <section class="wrap block" id="erfarenhet">
-<h2>Erfarenhet</h2>
+<h2>Erfarenhet och meriter</h2>
 <ol class="xp">
-<li><div class="when">Sep 2025 – nu</div><div><h3>LiU Formula Student</h3><p class="role">Aerodynamics Mechanical Design Lead sedan september 2026</p><p>Ansvarar för att aerodynamikens strukturer och infästningar håller regelbokens krav, från Creo-modell och FEM till materialprovning. Började som konstruktör i samma team.</p></div></li>
-<li><div class="when">Jun – aug 2026</div><div><h3>ABB, Västerås</h3><p class="role">Sommarjobb</p><p>Tog fram CAD-modeller och tillverkningsritningar i Creo och Windchill för detaljer som saknade digitalt underlag. Konstruerade kretskort i KiCad till egna testriggar och 3D-printade prototyper för passningskontroll.</p></div></li>
+<li><div class="when">Sep 2025 – nu</div><div><h3>LiU Formula Student</h3><p class="role">Aerodynamics Mechanical Design Lead sedan september 2026</p><p>Ansvarar för att aeropaketets strukturer och infästningar uppfyller regelbokens krav, från Creo-modell och FEM till materialprovning. Började som konstruktör i samma team.</p></div></li>
+<li><div class="when">Jun – aug 2026</div><div><h3>ABB, Västerås</h3><p class="role">Sommarjobb</p><p>Tog fram CAD-modeller och tillverkningsritningar i Creo och Windchill för detaljer som saknade digitalt underlag. Konstruerade kretskort i KiCad till egna testriggar och 3D‑printade prototyper för passningskontroll.</p></div></li>
 <li><div class="when">Aug 2024 – jun 2029</div><div><h3>Linköpings universitet</h3><p class="role">Civilingenjör, maskinteknik. Beräknad examen 2029</p></div></li>
 <li><div class="when">2021 – 2024</div><div><h3>Hitachigymnasiet, Västerås</h3><p class="role">Produktionsteknik, inriktning teknisk design</p></div></li>
+<li class="champ"><div class="when">2023</div><div><h3>Svensk mästare i MiniGP</h3><p>Jag har tävlat i roadracing-SM sedan 2021.</p></div></li>
 </ol>
 </section>
 
-<section class="race"><div class="wrap">
-<h2>Svensk mästare i MiniGP 2023</h2>
-<p>Jag har tävlat i roadracing-SM sedan 2021.</p>
-</div></section>
+<section class="wrap block">
+<h2>Fler projekt</h2>
+<ul class="grid">
+<li class="tile w3 mug-stacker"><a href="./mug-stacker/"><div class="media"><img src="./assets/img/mugg-800.webp" srcset="./assets/img/mugg-800.webp 800w, ./assets/img/mugg-1600.webp 1600w" sizes="(min-width:900px) 560px, 100vw" width="1600" height="1401" alt="3D‑modell av ett runt mellanlägg med hjärtformad utskärning" loading="lazy" decoding="async" style="view-transition-name:mugg"></div><div class="txt"><h3>Mug Stacker</h3><p>Ett webbverktyg som ritar ett 3D‑printbart mellanlägg så att muggar går att stapla.</p><span class="more">Läs om projektet</span></div></a></li>
+<li class="tile w3 robotben"><a href="./robotben/"><div class="media"><img src="./assets/img/robotben-poster-720.webp" srcset="./assets/img/robotben-poster-720.webp 720w" sizes="(min-width:1100px) 270px, 50vw" width="720" height="960" alt="Robotben med tre axlar, servomotorer och länkarmar" loading="lazy" decoding="async"></div><div class="txt"><h3>Robotben</h3><p>Prototyp med tre axlar och en arbetsvolym på cirka 200 × 130 × 60 mm.</p><span class="more">Läs om projektet</span></div></a></li>
+<li class="tile w3 radiostyrd-bil"><a href="./radiostyrd-bil/"><div class="media"><img src="./assets/img/bil-fram-800.webp" srcset="./assets/img/bil-fram-800.webp 800w, ./assets/img/bil-fram-1600.webp 1600w" sizes="(min-width:900px) 360px, 100vw" width="1600" height="868" alt="Röd målad radiostyrd bil med blixtar på sidan" loading="lazy" decoding="async" style="view-transition-name:bil"></div><div class="txt"><h3>Radiostyrd bil</h3><p>Gymnasiearbete med stomme av Lego och 3D‑printad växellåda och kaross.</p><span class="more">Läs om projektet</span></div></a></li>
+<li class="tile w3 salar"><a href="https://philip4500.github.io/lediga-salar/"><div class="media"><img src="./assets/img/salar-780.webp" srcset="./assets/img/salar-780.webp 780w" sizes="(min-width:900px) 300px, 60vw" width="780" height="1560" alt="Mobilvy som visar vilka datorsalar som är bokade" loading="lazy" decoding="async"></div><div class="txt"><h3>Lediga datorsalar</h3><p>Visar när nio datorsalar på LiU är bokade, direkt ur TimeEdit.</p><span class="more">Öppna sidan</span></div></a></li>
+</ul>
+</section>
 
 <section class="wrap block" id="kunskaper">
-<h2>Vad jag kan, och var jag använt det</h2>
+<h2>Kunskaper</h2>
 <dl class="skills">
 <div><dt>PTC Creo, Windchill</dt><dd>Kolfiber- och aluminiumstrukturer i Formula Student. Modeller och ritningar på ABB.</dd></div>
 <div><dt>FEM och materialprovning</dt><dd>Dimensionering mot krav på nedböjning i Formula Student.</dd></div>
 <div><dt>Fusion</dt><dd>Simracingratten. Kan även CATIA och Inventor.</dd></div>
-<div><dt>3D-printning</dt><dd>LW-PLA och PETG i flygplanen, funktionella prototyper på ABB.</dd></div>
+<div><dt>3D‑printning</dt><dd>LW-PLA och PETG i flygplanen, funktionella prototyper på ABB.</dd></div>
 <div><dt>Elektronik</dt><dd>Kretskort i KiCad på ABB. Arduino i ratten, robotbenet och bilen.</dd></div>
 <div><dt>Programmering</dt><dd>Python, MATLAB, Ada och PLC (AC500). Bygger egna verktyg med AI-stöd.</dd></div>
 </dl>
@@ -96,7 +102,7 @@
 <footer class="foot" id="kontakt">
 <div class="wrap"><div class="hello"><div>
 <h2>Hör av dig</h2>
-<p>Mejl går snabbast. Jag berättar gärna mer om projekten.</p>
+<p>Snabbast når du mig på mejl. Jag berättar gärna mer om projekten.</p>
 <ul class="ways">
 <li><a class="btn solid" href="mailto:philip.tangerstad@gmail.com">philip.tangerstad@gmail.com</a></li>
 <li><a class="btn" href="tel:+46732684198">073-268 41 98</a></li>

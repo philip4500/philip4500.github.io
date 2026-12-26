@@ -11,7 +11,9 @@ function init(root) {
   const fmt = new Intl.NumberFormat(document.documentElement.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const E = 0.09, CAMBER = 0.11, DT = 0.045;
   let side = 1, sideGoal = 1, ang = 0, angGoal = +slider.value, lines = [], foil = [], cl = 0;
-  let W = 0, H = 0, S = 1, ox = 0, oy = 0, clock = 0, last = 0, visible = true, raf = 0, dirty = true;
+  const air = root.querySelector('.air'), pause = root.querySelector('.pause'), live = root.querySelector('[role=status]');
+  const ARROW = 0.5;
+  let W = 0, H = 0, S = 1, xmin = 0, xmax = 0, wide = true, fade = 0, paused = false, say = 0, ox = 0, oy = 0, clock = 0, last = 0, visible = true, raf = 0, dirty = true;
 
   function solve() {
     const a = side * ang * Math.PI / 180, k = side * CAMBER, R = Math.hypot(1 + E, k), beta = Math.asin(k / R);
@@ -23,8 +25,10 @@ function init(root) {
     };
     foil = [];
     for (let i = 0; i <= 160; i++) { const t = i / 160 * 2 * Math.PI; foil.push(toScreen(-E + R * Math.cos(t), k + R * Math.sin(t))); }
-    let xmin = 9, xmax = -9; for (const p of foil) { xmin = Math.min(xmin, p[0]); xmax = Math.max(xmax, p[0]); }
-    cl = 2 * G / (xmax - xmin);
+    xmin = 9; xmax = -9; for (const p of foil) { xmin = Math.min(xmin, p[0]); xmax = Math.max(xmax, p[0]); }
+    let c0 = 9, c1 = -9; // chord before rotation
+    for (let i = 0; i <= 160; i++) { const t = i / 160 * 2 * Math.PI, x = -E + R * Math.cos(t), y = k + R * Math.sin(t), X = x + x / (x * x + y * y); c0 = Math.min(c0, X); c1 = Math.max(c1, X); }
+    cl = 2 * G / (c1 - c0);
 
     const v = [0, 0, 0];
     const vel = (x, y) => {
@@ -80,10 +84,15 @@ function init(root) {
         }
       });
     }
+    // Let the lines fade out before they reach the text.
+    ctx.globalCompositeOperation = 'destination-out';
+    const g = wide ? ctx.createLinearGradient(fade - 60, 0, fade + 130, 0) : ctx.createLinearGradient(0, fade - 24, 0, fade + 36);
+    g.addColorStop(0, '#000'); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = '#fff'; ctx.beginPath();
     foil.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](ox + p[0] * S, oy - p[1] * S)); ctx.closePath(); ctx.fill();
-    // Resulting force at the quarter chord.
-    const L = cl * S * 0.62, fx = ox - S * 0.95, up = Math.sign(cl) || 1;
+    // Resulting force at the centre of pressure (fit to the integrated surface pressure).
+    const xcp = Math.min(0.5, 0.26 + 0.15 / Math.max(Math.abs(cl), 0.3)), fx = ox + S * (xmin + xcp * (xmax - xmin));
+    const L = cl * S * ARROW, up = Math.sign(cl) || 1;
     if (Math.abs(L) > 14) {
       const y0 = oy - up * S * 0.34, y1 = y0 - L;
       ctx.strokeStyle = ctx.fillStyle = '#ffd60a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(fx, y0); ctx.lineTo(fx, y1 + up * 8); ctx.stroke();
@@ -98,25 +107,31 @@ function init(root) {
   }
 
   function tick(t) {
-    raf = 0; const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; clock += dt * 1.15;
+    raf = 0; const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; if (!paused) clock += dt * 1.15;
     const k = calm.matches ? 1 : 1 - Math.exp(-dt * 6);
     if (Math.abs(sideGoal - side) > 1e-3 || Math.abs(angGoal - ang) > 1e-2) { side += (sideGoal - side) * k; ang += (angGoal - ang) * k; dirty = true; }
     if (dirty) { solve(); text(); dirty = false; }
-    draw(); if (!calm.matches) go();
+    draw(); const moving = Math.abs(sideGoal - side) > 1e-3 || Math.abs(angGoal - ang) > 1e-2; if (calm.matches ? moving : moving || !paused) go();
   }
   const go = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(tick); };
 
   function size() {
     const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
     W = r.width; H = r.height; canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-    const wide = W > 860; S = wide ? Math.min(W * 0.105, H * 0.2, 170) : Math.min(W * 0.17, 110);
-    ox = wide ? W * 0.7 : W * 0.52; oy = wide ? H * 0.47 : H - Math.max(250, S * 2.2) ; dirty = true; go();
+    const a = air.getBoundingClientRect(); wide = innerWidth > 1100;
+    // Wing about 4 S wide; the arrow needs 1.45 S plus its head on either side.
+    S = Math.min(wide ? (W - (a.left - r.left)) * 0.2 : W * 0.2, (a.height / 2 - 14) / 1.45, 165);
+    ox = wide ? a.left - r.left + Math.max(a.width * 0.52, S * 2.15) : W * 0.5; oy = a.top - r.top + a.height / 2;
+    fade = wide ? a.left - r.left - 20 : a.top - r.top; dirty = true; go();
   }
-  slider.addEventListener('input', () => { angGoal = +slider.value; text(); go(); });
-  radios.forEach(r => r.addEventListener('change', () => { sideGoal = +radios.find(x => x.checked).value; go(); }));
+  const tell = () => { clearTimeout(say); say = setTimeout(() => { live.textContent = `${outF.textContent}, C L ${outC.textContent}`; }, 700); };
+  pause.hidden = calm.matches;
+  pause.addEventListener('click', () => { paused = !paused; pause.classList.toggle('off', paused); pause.setAttribute('aria-label', paused ? pause.dataset.play : pause.dataset.pause); go(); });
+  slider.addEventListener('input', () => { angGoal = +slider.value; text(); tell(); go(); });
+  radios.forEach(r => r.addEventListener('change', () => { sideGoal = +radios.find(x => x.checked).value; tell(); go(); }));
   new ResizeObserver(size).observe(canvas);
   new IntersectionObserver(e => { visible = e[0].isIntersecting; last = performance.now(); go(); }).observe(canvas);
   document.addEventListener('visibilitychange', () => { last = performance.now(); go(); });
-  calm.addEventListener('change', () => { dirty = true; go(); });
+  calm.addEventListener('change', () => { pause.hidden = calm.matches; dirty = true; go(); });
   sideGoal = +radios.find(x => x.checked).value; side = sideGoal; root.classList.add('ready');
 }

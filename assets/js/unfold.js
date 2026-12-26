@@ -2,11 +2,11 @@
 const root = document.querySelector('[data-unfold]');
 if (root) {
   const c = root.querySelector('canvas'), x = c.getContext('2d'), s = root.querySelector('input'), out = root.querySelector('output');
-  const t = 2, R = 3, K = .3183, A = 70, FL = 45, BA = 70 * Math.PI / 180 * (R + K * t), LEN = A + BA + FL, WID = 60;
+  const t = 2, R = 3, K = .3183, A = 70, FL = 45, BA = 90 * Math.PI / 180 * (R + K * t), LEN = A + BA + FL, WID = 60;
   const arc = (cx, cy, r, a, b, n = 10) => Array.from({ length: n + 1 }, (_, i) => { const q = (a + (b - a) * i / n) * Math.PI / 180; return [cx + r * Math.cos(q), cy + r * Math.sin(q)]; });
   const line = (x0, x1, y, n) => Array.from({ length: n + 1 }, (_, i) => [x0 + (x1 - x0) * i / n, y]);
   const outline = [...arc(8, 8, 8, 180, 270), ...line(8, A, 0, 2), ...line(A, A + BA, 0, 14), ...arc(LEN - 8, 8, 8, 270, 360), ...arc(LEN - 8, WID - 8, 8, 0, 90), ...line(A + BA, A, WID, 14), ...arc(8, WID - 8, 8, 90, 180)];
-  const holes = [[15, 15, 2.65], [15, 45, 2.65], [45, 30, 8], [LEN - 17, 15, 2.15], [LEN - 17, 45, 2.15]].map(h => arc(h[0], h[1], h[2], 0, 360, 32));
+  const holes = [[15, 15, 2.65], [15, 45, 2.65], [45, 30, 8]].map(h => arc(h[0], h[1], h[2], 0, 360, 32));
   let W, H, D, raf;
   const css = n => getComputedStyle(root).getPropertyValue(n);
   function draw() {

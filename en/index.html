@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Philip Tängerstad, mechanical design engineer in training</title>
-<meta name="description" content="Mechanical engineering student at Linköping University. Leads mechanical design of the aerodynamics at LiU Formula Student. CAD, FEA, 3D printing and home-made tools.">
+<title>Philip Tängerstad, mechanical engineering student</title>
+<meta name="description" content="Mechanical engineering student at Linköping University. Leads the mechanical design of the aerodynamics package at LiU Formula Student. CAD, FEA, 3D printing and custom tools.">
 <link rel="canonical" href="https://philip4500.github.io/en/">
 <link rel="alternate" hreflang="sv" href="https://philip4500.github.io/"><link rel="alternate" hreflang="en" href="https://philip4500.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://philip4500.github.io/">
-<meta property="og:title" content="Philip Tängerstad, mechanical design engineer in training"><meta property="og:description" content="Mechanical engineering student at Linköping University. Leads mechanical design of the aerodynamics at LiU Formula Student. CAD, FEA, 3D printing and home-made tools."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/en/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og-en.png">
+<meta property="og:title" content="Philip Tängerstad, mechanical engineering student"><meta property="og:description" content="Mechanical engineering student at Linköping University. Leads the mechanical design of the aerodynamics package at LiU Formula Student. CAD, FEA, 3D printing and custom tools."><meta property="og:type" content="website"><meta property="og:url" content="https://philip4500.github.io/en/"><meta property="og:image" content="https://philip4500.github.io/assets/img/og-en.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=1">
-<script type="module" src="../assets/js/flow.js?v=1"></script><script type="module" src="../assets/js/video.js?v=1"></script>
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<script type="module" src="../assets/js/flow.js?v=2"></script>
+<noscript><style>.tunnel,.demo .panel{display:none}</style></noscript>
 <script data-goatcounter="https://tangerstad-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="start">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><nav aria-label="Main">
-<a class="me" href="./">Philip Tängerstad</a>
+<a class="me" href="./">Philip&nbsp;<span>Tängerstad</span></a>
 <a href="./#projekt">Projects</a>
 <a class="wide" href="./#erfarenhet">Experience</a>
 <a href="./cv/">CV</a>
-<a class="wide" href="./#kontakt">Contact</a>
+<a href="./#kontakt">Contact</a>
 <a class="lang" href="../" hreflang="sv" lang="sv" aria-label="Svensk version">SV</a>
 </nav></header>
 <main id="main">
@@ -31,15 +32,18 @@
 <canvas aria-hidden="true"></canvas>
 <div class="lead">
 <h1>Philip Tängerstad</h1>
-<p class="big">I design things that have to hold: wings for a race car, aircraft I print myself, and tools that make the drawings for me.</p>
-<p>Third-year MSc student in Mechanical Engineering at Linköping University. Mechanical design lead for aerodynamics at LiU Formula Student.</p>
+<p class="big">I design mechanical parts that can actually be made: the structure that carries a race car’s wings, drawings at ABB, and aircraft I 3D‑print myself.</p>
+<p>Third year of a five-year MSc in Mechanical Engineering at Linköping University, graduating in 2029. Mechanical design lead for the aerodynamics package at LiU Formula Student.</p>
 <p class="acts"><a class="btn solid" href="#projekt">See the projects</a><a class="btn" href="cv/">Read CV</a></p>
 </div>
+<div class="air" aria-hidden="true"></div>
 <div class="tunnel" role="group" aria-label="Interactive wing section">
-<div class="seg"><label><input type="radio" name="mode" value="1" checked><span>Aircraft</span></label><label><input type="radio" name="mode" value="-1"><span>Race car</span></label></div>
+<fieldset class="seg"><legend class="vh">Wing on</legend><label><input type="radio" name="mode" value="1" checked><span>Aircraft</span></label><label><input type="radio" name="mode" value="-1"><span>Race car</span></label></fieldset>
+<button type="button" class="pause" data-pause="Pause the airflow" data-play="Start the airflow" aria-label="Pause the airflow"><i></i></button>
 <label class="ang"><span>Angle of attack <b data-out="angle">6°</b></span><input type="range" min="0" max="12" step="1" value="6"></label>
-<p class="read"><span data-out="force" data-up="Lift" data-down="Downforce">Lift</span> <b>C<sub>L</sub> <span data-out="cl"></span></b></p>
-<p class="fine">The same wing, upside down. Ideal flow around a Joukowski airfoil, without friction or stall.</p>
+<p class="read"><span data-out="force" data-up="Lift" data-down="Downforce">Lift</span> <b>C<sub>L</sub> <span data-out="cl">1.39</span></b></p>
+<p class="fine">The race car wing is the same airfoil, upside down. Ideal flow, without friction, stall or ground effect.</p>
+<p class="vh" role="status"></p>
 </div>
 </section>
 
@@ -52,36 +56,38 @@
 <g class="sup"><path d="M70 158l-20 34h40zM550 158l-20 34h40z"/></g>
 <g class="ld"><path d="M235 40V158M285 40V168M335 40V168M385 40V158"/><path d="M235 40H385"/></g>
 <g class="hd"><path d="M235 172l-8-17h16zM285 182l-8-17h16zM335 182l-8-17h16zM385 172l-8-17h16z"/></g>
-<text x="310" y="26" text-anchor="middle">200 N</text>
-<g class="dm"><path d="M310 150V206M296 150h28M296 206h28"/></g><text x="310" y="246" text-anchor="middle">≤ 10 mm</text>
-</svg></div><div class="txt"><h3>LiU Formula Student</h3><p>I lead five students designing the structure and mounts for the car’s aerodynamics package.</p><span class="more">Read about the project</span></div></a></li>
-<li class="tile w5 ritningsverktyg"><a href="./ritningsverktyg/"><div class="media"><img src="../assets/img/ritning-stopp-800.webp" srcset="../assets/img/ritning-stopp-800.webp 800w, ../assets/img/ritning-stopp-1596.webp 1596w" sizes="(min-width:900px) 460px, 100vw" width="1596" height="953" alt="Drawing of a sheet-metal bracket where the tool has circled a sharp corner in red" loading="lazy" decoding="async"></div><div class="txt"><h3>The drawing tool</h3><p>CAD file in, finished drawing and cutting file out. Stops parts the workshop cannot cut.</p><span class="more">Read about the project</span></div></a></li>
-<li class="tile w12 rc-flygplan"><a href="./rc-flygplan/"><div class="media"><img src="../assets/img/sd1-800.webp" srcset="../assets/img/sd1-800.webp 800w, ../assets/img/sd1-1242.webp 1242w" sizes="(min-width:900px) 700px, 100vw" width="1242" height="951" alt="White and black RC aircraft from above next to its transmitter" loading="lazy" decoding="async" style="view-transition-name:sd1"></div><div class="txt"><h3>Two RC aircraft</h3><p>The first crashed just after take-off. The second was built on what I learned: a bigger wing, a more conventional fuselage and a carbon-fibre spar.</p><span class="more">Read about the project</span></div></a></li>
-<li class="tile w6 simracing-ratt"><a href="./simracing-ratt/"><div class="media"><img src="../assets/img/ratt-fram-800.webp" srcset="../assets/img/ratt-fram-800.webp 800w, ../assets/img/ratt-fram-1600.webp 1600w" sizes="(min-width:900px) 560px, 100vw" width="1600" height="1132" alt="Black home-built sim racing wheel with coloured buttons" loading="lazy" decoding="async" style="view-transition-name:ratt"></div><div class="txt"><h3>Sim racing wheel</h3><p>From an empty sketch in Fusion to a finished wheel with its own electronics: 12 buttons, 2 potentiometers and an Arduino.</p><span class="more">Read about the project</span></div></a></li>
-<li class="tile w6 mug-stacker"><a href="./mug-stacker/"><div class="media"><img src="../assets/img/mugg-800.webp" srcset="../assets/img/mugg-800.webp 800w, ../assets/img/mugg-1600.webp 1600w" sizes="(min-width:900px) 560px, 100vw" width="1600" height="1401" alt="3D model of a round spacer with a heart-shaped cut-out" loading="lazy" decoding="async" style="view-transition-name:mugg"></div><div class="txt"><h3>Mug Stacker</h3><p>A web tool that designs a 3D-printable spacer to fit your mugs and exports STL, 3MF and STEP.</p><span class="more">Read about the project</span></div></a></li>
-<li class="tile w4 robotben"><a href="./robotben/"><div class="media"><div class="clip"><video muted loop playsinline preload="none" width="720" height="960" poster="../assets/img/robotben-poster-720.webp" aria-label="The robot leg moving its foot back and forth"><source src="../assets/video/robotben.mp4" type="video/mp4"></video><button type="button" hidden tabindex="-1" data-play="Play clip" data-pause="Pause clip"><i></i></button></div></div><div class="txt"><h3>Robot leg</h3><p>Three-axis prototype with a working volume of about 200 × 130 × 60 mm.</p><span class="more">Read about the project</span></div></a></li>
-<li class="tile w4 radiostyrd-bil"><a href="./radiostyrd-bil/"><div class="media"><img src="../assets/img/bil-fram-800.webp" srcset="../assets/img/bil-fram-800.webp 800w, ../assets/img/bil-fram-1600.webp 1600w" sizes="(min-width:900px) 360px, 100vw" width="1600" height="868" alt="Red painted radio-controlled car with lightning bolts on the side" loading="lazy" decoding="async" style="view-transition-name:bil"></div><div class="txt"><h3>Radio-controlled car</h3><p>Upper-secondary final project: Lego frame, 3D-printed gearbox and my own body.</p><span class="more">Read about the project</span></div></a></li>
-<li class="tile w4 salar"><a href="https://philip4500.github.io/lediga-salar/"><div class="media"><img src="../assets/img/salar-780.webp" srcset="../assets/img/salar-780.webp 780w" sizes="(min-width:900px) 300px, 60vw" width="780" height="1560" alt="Phone view showing which computer rooms are booked" loading="lazy" decoding="async"></div><div class="txt"><h3>Free computer rooms</h3><p>Shows which of LiU’s computer rooms are free right now, straight from TimeEdit.</p><span class="more">Open the site</span></div></a></li>
+<text x="310" y="26" text-anchor="middle">200 N</text>
+<g class="dm"><path d="M310 150V206M296 150h28M296 206h28"/></g><text x="310" y="246" text-anchor="middle">≤ 10 mm</text>
+</svg></div><div class="txt"><h3>LiU Formula Student</h3><p>I lead five students designing what carries the wings and fixes them to the car.</p><span class="more">Read about the project</span></div></a></li>
+<li class="tile w5 ritningsverktyg"><a href="./ritningsverktyg/"><div class="media"><img src="../assets/img/ritning-detalj-800.webp" srcset="../assets/img/ritning-detalj-800.webp 800w" sizes="(min-width:900px) 460px, 100vw" width="800" height="517" alt="Drawing of a sheet-metal bracket where the tool has circled a sharp corner in red" loading="lazy" decoding="async"></div><div class="txt"><h3>The drawing tool</h3><p>CAD file in, drawing and cutting file out. I set the rules and tested against Creo; the code was written with Claude Code.</p><span class="more">Read about the project</span></div></a></li>
+<li class="tile w12 rc-flygplan"><a href="./rc-flygplan/"><div class="media"><img src="../assets/img/sd1-800.webp" srcset="../assets/img/sd1-800.webp 800w, ../assets/img/sd1-1242.webp 1242w" sizes="(min-width:900px) 700px, 100vw" width="1242" height="951" alt="White and black RC aircraft from above next to its transmitter" loading="lazy" decoding="async" style="view-transition-name:sd1"></div><div class="txt"><h3>Two RC aircraft</h3><p>The first crashed just after take-off. The second was built on what I learned: a bigger wing, a more conventional fuselage and carbon-fibre reinforcement.</p><span class="more">Read about the project</span></div></a></li>
+<li class="tile w12 flip simracing-ratt"><a href="./simracing-ratt/"><div class="media"><img src="../assets/img/ratt-fram-800.webp" srcset="../assets/img/ratt-fram-800.webp 800w, ../assets/img/ratt-fram-1600.webp 1600w" sizes="(min-width:900px) 560px, 100vw" width="1600" height="1132" alt="Black home-built sim racing wheel with coloured buttons" loading="lazy" decoding="async" style="view-transition-name:ratt"></div><div class="txt"><h3>Sim racing wheel</h3><p>From first sketch in Fusion to finished wheel, with its own electronics: 12 buttons, 2 potentiometers and an Arduino.</p><span class="more">Read about the project</span></div></a></li>
 </ul>
 </section>
 
 <section class="wrap block" id="erfarenhet">
-<h2>Experience</h2>
+<h2>Experience and achievements</h2>
 <ol class="xp">
-<li><div class="when">Sep 2025 – now</div><div><h3>LiU Formula Student</h3><p class="role">Aerodynamics Mechanical Design Lead since September 2026</p><p>Responsible for the aerodynamic structures and mounts meeting the rulebook, from Creo model and FEA to material testing. Started as a design engineer in the same team.</p></div></li>
-<li><div class="when">Jun – Aug 2026</div><div><h3>ABB, Västerås</h3><p class="role">Summer job</p><p>Created CAD models and manufacturing drawings in Creo and Windchill for parts with no digital documentation. Designed circuit boards in KiCad for my own test rigs and 3D-printed prototypes for fit checks.</p></div></li>
+<li><div class="when">Sep 2025 – present</div><div><h3>LiU Formula Student</h3><p class="role">Aerodynamics Mechanical Design Lead since September 2026</p><p>Responsible for making sure the aerodynamic structures and mounts meet the rules, from Creo model and FEA to material testing. Started as a design engineer in the same team.</p></div></li>
+<li><div class="when">Jun – Aug 2026</div><div><h3>ABB, Västerås</h3><p class="role">Summer job</p><p>Created CAD models and manufacturing drawings in Creo and Windchill for parts that had no digital documentation. Designed circuit boards in KiCad for my own test rigs and 3D‑printed prototypes for fit checks.</p></div></li>
 <li><div class="when">Aug 2024 – Jun 2029</div><div><h3>Linköping University</h3><p class="role">MSc in Mechanical Engineering. Expected graduation 2029</p></div></li>
 <li><div class="when">2021 – 2024</div><div><h3>Hitachigymnasiet, Västerås</h3><p class="role">Production technology, technical design</p></div></li>
+<li class="champ"><div class="when">2023</div><div><h3>Swedish MiniGP champion</h3><p>I have raced in the Swedish road racing championship since 2021.</p></div></li>
 </ol>
 </section>
 
-<section class="race"><div class="wrap">
-<h2>Swedish MiniGP champion 2023</h2>
-<p>I have raced in the Swedish road racing championship since 2021.</p>
-</div></section>
+<section class="wrap block">
+<h2>More projects</h2>
+<ul class="grid">
+<li class="tile w3 mug-stacker"><a href="./mug-stacker/"><div class="media"><img src="../assets/img/mugg-800.webp" srcset="../assets/img/mugg-800.webp 800w, ../assets/img/mugg-1600.webp 1600w" sizes="(min-width:900px) 560px, 100vw" width="1600" height="1401" alt="3D model of a round spacer with a heart-shaped cut-out" loading="lazy" decoding="async" style="view-transition-name:mugg"></div><div class="txt"><h3>Mug Stacker</h3><p>A web tool that designs a 3D‑printable spacer so that mugs can be stacked.</p><span class="more">Read about the project</span></div></a></li>
+<li class="tile w3 robotben"><a href="./robotben/"><div class="media"><img src="../assets/img/robotben-poster-720.webp" srcset="../assets/img/robotben-poster-720.webp 720w" sizes="(min-width:1100px) 270px, 50vw" width="720" height="960" alt="Robot leg with three axes, servos and linkages" loading="lazy" decoding="async"></div><div class="txt"><h3>Robot leg</h3><p>Three-axis prototype with a working volume of about 200 × 130 × 60 mm.</p><span class="more">Read about the project</span></div></a></li>
+<li class="tile w3 radiostyrd-bil"><a href="./radiostyrd-bil/"><div class="media"><img src="../assets/img/bil-fram-800.webp" srcset="../assets/img/bil-fram-800.webp 800w, ../assets/img/bil-fram-1600.webp 1600w" sizes="(min-width:900px) 360px, 100vw" width="1600" height="868" alt="Red painted radio-controlled car with lightning bolts on the side" loading="lazy" decoding="async" style="view-transition-name:bil"></div><div class="txt"><h3>Radio-controlled car</h3><p>Upper-secondary school project with a Lego frame and a 3D‑printed gearbox and body.</p><span class="more">Read about the project</span></div></a></li>
+<li class="tile w3 salar"><a href="https://philip4500.github.io/lediga-salar/"><div class="media"><img src="../assets/img/salar-780.webp" srcset="../assets/img/salar-780.webp 780w" sizes="(min-width:900px) 300px, 60vw" width="780" height="1560" alt="Phone view showing which computer rooms are booked" loading="lazy" decoding="async"></div><div class="txt"><h3>Free computer rooms</h3><p>Shows when nine computer rooms at LiU are booked, straight from TimeEdit.</p><span class="more">Open the site</span></div></a></li>
+</ul>
+</section>
 
 <section class="wrap block" id="kunskaper">
-<h2>What I know, and where I have used it</h2>
+<h2>Skills</h2>
 <dl class="skills">
 <div><dt>PTC Creo, Windchill</dt><dd>Carbon-fibre and aluminium structures in Formula Student. Models and drawings at ABB.</dd></div>
 <div><dt>FEA and material testing</dt><dd>Sizing against deflection limits in Formula Student.</dd></div>
@@ -96,13 +102,13 @@
 <footer class="foot" id="kontakt">
 <div class="wrap"><div class="hello"><div>
 <h2>Get in touch</h2>
-<p>Email is the quickest way. I am happy to tell you more about the projects.</p>
+<p>Email is the quickest way to reach me. I am happy to tell you more about the projects.</p>
 <ul class="ways">
 <li><a class="btn solid" href="mailto:philip.tangerstad@gmail.com">philip.tangerstad@gmail.com</a></li>
-<li><a class="btn" href="tel:+46732684198">073-268 41 98</a></li>
+<li><a class="btn" href="tel:+46732684198">+46 73 268 41 98</a></li>
 <li><a class="btn" href="https://www.linkedin.com/in/philip-t%C3%A4ngerstad/">LinkedIn</a></li>
 <li><a class="btn" href="https://github.com/philip4500">GitHub</a></li>
 </ul></div><img src="../assets/img/philip.webp" width="468" height="468" loading="lazy" alt="Portrait of Philip"></div>
-<p class="fine">This site was built with help from Claude Code. Anonymous visitor counts, no cookies.</p>
+<p class="fine">This site was built with help from Claude Code. Anonymous visitor statistics, no cookies.</p>
 </div></footer>
 </body></html>

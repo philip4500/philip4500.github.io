@@ -11,56 +11,60 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../../assets/style.css?v=1">
-<script type="module" src="../../assets/js/unfold.js?v=1"></script>
+<link rel="stylesheet" href="../../assets/style.css?v=2">
+<script type="module" src="../../assets/js/unfold.js?v=2"></script>
+<noscript><style>.tunnel,.demo .panel{display:none}</style></noscript>
 <script data-goatcounter="https://tangerstad-portfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><nav aria-label="Main">
-<a class="me" href="../">Philip Tängerstad</a>
+<a class="me" href="../">Philip&nbsp;<span>Tängerstad</span></a>
 <a href="../#projekt">Projects</a>
 <a class="wide" href="../#erfarenhet">Experience</a>
 <a href="../cv/">CV</a>
-<a class="wide" href="../#kontakt">Contact</a>
+<a href="../#kontakt">Contact</a>
 <a class="lang" href="../../ritningsverktyg/" hreflang="sv" lang="sv" aria-label="Svensk version">SV</a>
 </nav></header>
 <main id="main">
-<article class="case"><header class="wrap"><h1>The drawing tool</h1><p class="big">One STEP file in. A dimensioned A3 drawing and a waterjet cutting file out.</p><dl class="facts"><div><dt>My role</dt><dd>Requirements, drawing rules, testing</dd></div><div><dt>Used for</dt><dd>Sheet-metal parts in Formula Student</dd></div><div><dt>Period</dt><dd>November 2026 – now</dd></div><div><dt>Built with</dt><dd>Python, OpenCascade</dd></div></dl></header>
+<article class="case"><header class="wrap"><h1>The drawing tool</h1><p class="big">One STEP file in. A dimensioned A3 drawing and a waterjet cutting file out.</p><dl class="facts"><div><dt>My role</dt><dd>Requirements, drawing rules, testing</dd></div><div><dt>Code</dt><dd>Python, written with Claude Code</dd></div><div><dt>Used for</dt><dd>Sheet-metal parts in Formula Student</dd></div><div><dt>Period</dt><dd>November 2026 – present</dd></div></dl></header>
+<section class="wrap full"><figure class="paper"><img src="../../assets/img/ritning-1000.webp" srcset="../../assets/img/ritning-1000.webp 1000w, ../../assets/img/ritning-2000.webp 2000w" sizes="(min-width:1100px) 1080px, 100vw" width="2000" height="1414" alt="A3 drawing of a sheet-metal bracket with three views, dimensions, holes, bend radius and a filled-in title block" fetchpriority="high"><figcaption>Straight from the tool. Views, dimensions, scale and title block are filled in automatically.</figcaption></figure></section>
 <section class="wrap demo" data-unfold>
 <div class="dtext"><h2>Bent part, flat cutting file</h2>
 <p>A waterjet cuts flat sheet, so a bent part has to be unfolded first. The tool walks along the sheet face by face and works out how much material each bend uses.</p>
-<p>For this bracket: 70 + 4.44 + 45 = 119.44 mm.</p></div>
+<p>For this bracket: 70 + 5.71 + 45 = 120.71 mm, where 5.71 mm is the developed length of the bend.</p></div>
 <div class="panel"><canvas role="img" aria-label="Sheet-metal bracket unfolding"></canvas>
-<label class="sl"><span>Bend angle <output>70°</output></span><input type="range" min="0" max="70" step="1" value="70"></label></div></section>
-<section class="wrap pair">
-<figure class="paper"><img src="../../assets/img/ritning-800.webp" srcset="../../assets/img/ritning-800.webp 800w, ../../assets/img/ritning-1596.webp 1596w" sizes="(min-width:900px) 540px, 100vw" width="1596" height="1878" alt="Automatically made drawing with two views, dimensions, holes and bend radius" loading="lazy" decoding="async"><figcaption>Approved. Views, dimensions and scale are chosen automatically.</figcaption></figure>
-<figure class="paper"><img src="../../assets/img/ritning-stopp-800.webp" srcset="../../assets/img/ritning-stopp-800.webp 800w, ../../assets/img/ritning-stopp-1596.webp 1596w" sizes="(min-width:900px) 540px, 100vw" width="1596" height="953" alt="The same part stopped, with a sharp corner circled in red" loading="lazy" decoding="async"><figcaption>Stopped. One corner has no radius, so no cutting file is made and the fault is circled.</figcaption></figure>
+<label class="sl"><span>Bend angle <output>90°</output></span><input type="range" min="0" max="90" step="1" value="90"></label></div></section>
+<section class="wrap text"><h2>How I know the numbers are right</h2>
+<p>The unfolded length and width were compared with Creo on three parts from last year’s car. The difference was 0.001 mm at most.</p>
+<p>This shows that the tool calculates like Creo, not that the bent part comes out exactly right. That also depends on the material and the bending tools.</p></section>
+<section class="wrap split wideimg">
+<div class="text"><h2>Catches errors before the workshop does</h2>
+<p>A wrong drawing is worse than no drawing. So every part gets a status and a report that starts with the problems.</p></div>
+<figure class="paper"><img src="../../assets/img/ritning-stopp-1000.webp" srcset="../../assets/img/ritning-stopp-1000.webp 1000w, ../../assets/img/ritning-stopp-2000.webp 2000w" sizes="(min-width:900px) 700px, 100vw" width="2000" height="1414" alt="The same part stopped, with a sharp corner circled in red and stamped Not for manufacture" loading="lazy" decoding="async"><figcaption>One corner has no radius. No cutting file is made and the fault is circled.</figcaption></figure>
 </section>
-<section class="wrap text"><h2>It speaks up</h2>
-<p>A wrong drawing is worse than none. So every part gets a status and a report that starts with the problems.</p>
+<section class="wrap text"><h2>The rules</h2>
 <ul>
-<li>Corners with a radius below 0.2 mm are stopped, because they cannot be cut.</li>
-<li>Unusual thicknesses are flagged, along with the parts they fit into.</li>
+<li>Corners outside the bends with a radius below 0.2 mm stop the part, because they cannot be cut.</li>
+<li>A thickness the team never uses is flagged, along with the parts it fits into.</li>
 <li>Left and right parts are compared so that they have the same thickness.</li>
-<li>“Checked by” is always left empty. A person has to sign that.</li>
+<li>“Checked by” is always left empty. A person has to sign there.</li>
 </ul>
-<h2>How I know it calculates correctly</h2>
-<p>The unfolding was compared with Creo on three parts from last year’s car. The difference was 0.001 mm at most. The drawing rules are based on 41 drawings the team had already sent to the workshop.</p>
 <h2>How it was built</h2>
-<p>I decided what the tool should do, set the rules and reviewed the results against real parts. The code was written with Claude Code. Teammates can use it without installing anything: upload a STEP file to GitHub and download the drawings as a zip file.</p>
-<p class="note">The bracket on this page is a made-up demo part that was run through the tool.</p></section></article><nav class="next wrap" aria-label="Next project"><a href="../rc-flygplan/"><span>Next project</span><b>Two RC aircraft</b></a></nav>
+<p>I decided what the tool should do, set the rules and reviewed the results against real parts. The rules are based on the team’s own drawings of 41 parts from last year’s car. The code was written with Claude Code.</p>
+<p>Teammates can use it without installing anything: upload a STEP file to GitHub and download the drawings as a zip file.</p>
+<p class="note">The bracket on this page is a made-up demo part that was run through the tool. The contact details in the title block have been removed.</p></section></article><nav class="next wrap" aria-label="Next project"><a href="../rc-flygplan/"><span>Next project</span><b>Two RC aircraft</b></a></nav>
 </main>
 <footer class="foot" id="kontakt">
 <div class="wrap"><div class="hello"><div>
 <h2>Get in touch</h2>
-<p>Email is the quickest way. I am happy to tell you more about the projects.</p>
+<p>Email is the quickest way to reach me. I am happy to tell you more about the projects.</p>
 <ul class="ways">
 <li><a class="btn solid" href="mailto:philip.tangerstad@gmail.com">philip.tangerstad@gmail.com</a></li>
-<li><a class="btn" href="tel:+46732684198">073-268 41 98</a></li>
+<li><a class="btn" href="tel:+46732684198">+46 73 268 41 98</a></li>
 <li><a class="btn" href="https://www.linkedin.com/in/philip-t%C3%A4ngerstad/">LinkedIn</a></li>
 <li><a class="btn" href="https://github.com/philip4500">GitHub</a></li>
 </ul></div><img src="../../assets/img/philip.webp" width="468" height="468" loading="lazy" alt="Portrait of Philip"></div>
-<p class="fine">This site was built with help from Claude Code. Anonymous visitor counts, no cookies.</p>
+<p class="fine">This site was built with help from Claude Code. Anonymous visitor statistics, no cookies.</p>
 </div></footer>
 </body></html>
