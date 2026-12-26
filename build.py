@@ -137,7 +137,7 @@ def home(p):
 {tile(p,"radiostyrd-bil","w6",img(p,"bil-fram",t("Röd målad radiostyrd bil med blixtar på sidan","Red painted radio-controlled car with lightning bolts on the side"),"(min-width:620px) 50vw, 100vw",vt="bil"),t("Radiostyrd bil","Radio-controlled car"),t("Gymnasiearbete med Lego-stomme. Växellåda och kaross ritade jag själv.","Upper-secondary school project with a Lego frame. I designed the gearbox and body myself."),t("3D-printning, Arduino","3D printing, Arduino"))}
 {tile(p,"robotben","w6",img(p,"robotben-poster",t("Robotben med tre axlar, servomotorer och länkarmar","Robot leg with three axes, servos and linkages"),"(min-width:620px) 50vw, 100vw"),t("Robotben","Robot leg"),t("Prototyp med tre axlar. Nästa steg är att räkna ut vinklarna från fotens position.","Three-axis prototype. The next step is to calculate the angles from the foot position."),t("Arbetsvolym ca 200 × 130 × 60 mm","Working volume approx. 200 × 130 × 60 mm"))}
 </ul>
-<p class="also">{t('Jag har också gjort två små webbverktyg med hjälp av Claude Code: <a href="mug-stacker/">Mug Stacker</a>, som ritar en 3D-printbar ring så att muggar går att stapla, och <a href="https://philip4500.github.io/lediga-salar/">Lediga datorsalar</a>, som visar när nio datorsalar på LiU är bokade.','I have also made two small web tools with help from Claude Code: <a href="mug-stacker/">Mug Stacker</a>, which designs a 3D-printable ring so that mugs can be stacked, and <a href="https://philip4500.github.io/lediga-salar/">Free computer labs</a>, which shows when nine computer labs at LiU are booked.')}</p>
+<p class="also">{t('Jag har också gjort två små webbverktyg med hjälp av Claude Code: <a href="mugg-projekt/">Mug Stacker</a>, som ritar en 3D-printbar ring så att muggar går att stapla, och <a href="https://philip4500.github.io/lediga-salar/">Lediga datorsalar</a>, som visar när nio datorsalar på LiU är bokade.','I have also made two small web tools with help from Claude Code: <a href="mugg-projekt/">Mug Stacker</a>, which designs a 3D-printable ring so that mugs can be stacked, and <a href="https://philip4500.github.io/lediga-salar/">Free computer labs</a>, which shows when nine computer labs at LiU are booked.')}</p>
 </section>
 
 <section class="wrap block" id="erfarenhet">
@@ -307,7 +307,7 @@ def car(p):
 {fig(img(p,"bil-bak",t("Den färdiga bilen bakifrån","The finished car from behind"),S),t("Målad och monterad.","Painted and assembled."))}
 </section>
 <section class="wrap split"><div class="text"><h2>{t("Karossen","The body")}</h2><p>{t("Jag ritade karossen själv, med Blixten McQueen som förebild. Den är delad i flera delar, med fästen på insidan som passar mot Lego-stommen.","I modelled the body myself, based on Lightning McQueen. It is split into several parts, with mounts on the inside that match the Lego frame.")}</p></div>
-{fig(clip(p,"kaross","kaross-poster",t("En utskriven karossdel vrids runt i handen","A printed body part being turned around by hand")))}</section>""", scripts=("video",), nxt=("mug-stacker","Mug Stacker"))
+{fig(clip(p,"kaross","kaross-poster",t("En utskriven karossdel vrids runt i handen","A printed body part being turned around by hand")))}</section>""", scripts=("video",), nxt=("mugg-projekt","Mug Stacker"))
 
 def cv(p):
     t = p.t
@@ -380,7 +380,7 @@ def deck(p):
         f'<div class="four">{I("bil-fram")}{I("bil-bak")}{I("bil-cad")}{I("robotben-poster")}</div>', f'<a href="{SITE}/{t("","en/")}">philip4500.github.io</a>')
     return f'<!doctype html><html lang="{p.lang}"><meta charset="utf-8"><title>Portfolio – Philip Tängerstad</title><link rel="stylesheet" href="{p.up}assets/style.css"><link rel="stylesheet" href="{p.up}assets/deck.css"><body>{b}</body></html>'
 
-PAGES = {"": home, "formula-student/": formula, "ritningsverktyg/": drawing, "rc-flygplan/": planes, "simracing-ratt/": wheel, "mug-stacker/": mug, "robotben/": robot, "radiostyrd-bil/": car, "cv/": cv}
+PAGES = {"": home, "formula-student/": formula, "ritningsverktyg/": drawing, "rc-flygplan/": planes, "simracing-ratt/": wheel, "mugg-projekt/": mug, "robotben/": robot, "radiostyrd-bil/": car, "cv/": cv}
 
 def tidy(h):
     """Keep '3D-' words and number + unit on one line."""
